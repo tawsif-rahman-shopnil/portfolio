@@ -8,12 +8,12 @@
 	<SectionHeading
 		eyebrow="Experience"
 		title="Where I've worked"
-		subtitle="2+ years shipping products used by conglomerates, restaurants, hospitals, and securities firms across Bangladesh."
+		subtitle="2+ years shipping products used every day by restaurants, sales teams, healthcare providers, and securities firms across Bangladesh."
 	/>
 
 	<div class="relative space-y-10 md:space-y-12">
 		<div
-			class="via-border absolute top-2 bottom-2 left-[7px] w-px bg-linear-to-b from-cyan-500/60 to-transparent md:left-[9px]"
+			class="via-border absolute top-2 bottom-2 left-[7px] w-px bg-linear-to-b/oklch from-cyan-500/60 to-transparent md:left-[9px]"
 		></div>
 
 		{#each experience as job, i (job.title + job.period)}

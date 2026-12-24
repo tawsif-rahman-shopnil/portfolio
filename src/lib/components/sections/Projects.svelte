@@ -5,6 +5,9 @@
 	import BorderBeam from '$lib/components/ui/BorderBeam.svelte';
 	import MagicCard from '$lib/components/ui/MagicCard.svelte';
 	import Github from '@lucide/svelte/icons/github';
+	import DeviceShots from '$lib/components/ui/DeviceShots.svelte';
+	import Tilt from '$lib/components/ui/Tilt.svelte';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
 </script>
 
@@ -18,10 +21,21 @@
 	<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 		{#each independentApps as app, i (app.name)}
 			<BlurFade class="h-full" delay={0.15 + i * 0.1}>
+				<Tilt class="h-full">
 				<div
-					class="border-border/60 bg-card/50 relative flex h-full flex-col overflow-hidden rounded-2xl border p-7 md:p-8"
+					class="surface border-border/60 bg-card/50 relative flex h-full flex-col overflow-hidden rounded-2xl border"
 				>
 					<BorderBeam size={80} duration={7} delay={i * 3.5} colorFrom="#00e5ff" colorTo="#2563eb" />
+
+					{#if app.screens}
+						<DeviceShots
+							name={app.name}
+							screens={app.screens}
+							accent={app.accent}
+							class="border-border/60 aspect-[5/4] border-b"
+						/>
+					{/if}
+					<div class="flex flex-1 flex-col p-6 md:p-7">
 
 					<div class="flex items-center gap-2">
 						<Sparkles class="size-4 text-cyan-400" />
@@ -70,8 +84,23 @@
 								<img src="/images/google-play.svg" alt="Get it on Google Play" class="h-9 w-auto" />
 							</a>
 						{/if}
+						{#if app.page}
+							<a
+								href={app.page}
+								rel="external"
+								aria-label="Learn more about {app.name}"
+								class="group/more inline-flex items-center gap-1 text-sm font-medium text-cyan-300"
+							>
+								Learn more
+								<ArrowRight
+									class="size-4 transition-transform duration-200 group-hover/more:translate-x-1"
+								/>
+							</a>
+						{/if}
+					</div>
 					</div>
 				</div>
+				</Tilt>
 			</BlurFade>
 		{/each}
 	</div>
@@ -80,7 +109,7 @@
 		<SectionHeading
 			eyebrow="Selected Work"
 			title="Projects I've shipped professionally"
-			subtitle="Platforms and apps built for United Group, Gazi Group, First Capital Securities, and more."
+			subtitle="Platforms and apps built for Gazi Group, First Capital Securities, and more."
 		/>
 
 		<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -92,7 +121,17 @@
 						gradientFrom="#0ea5e9"
 						gradientTo="#22d3ee"
 					>
-						<div class="flex h-full flex-col p-6">
+						<div class="flex h-full flex-col">
+							{#if project.screens}
+								<DeviceShots
+									name={project.name}
+									screens={project.screens}
+									accent={project.accent}
+									wide={project.wide}
+									class="border-border/60 aspect-[16/11] rounded-t-2xl border-b"
+								/>
+							{/if}
+							<div class="flex flex-1 flex-col p-6">
 							<h3 class="font-display text-lg font-bold">{project.name}</h3>
 							<p class="mt-0.5 text-xs font-medium tracking-wide text-cyan-300/90 uppercase">
 								{project.tagline}
@@ -148,6 +187,7 @@
 									{/if}
 								</div>
 							{/if}
+							</div>
 						</div>
 					</MagicCard>
 				</BlurFade>

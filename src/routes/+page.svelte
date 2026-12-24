@@ -13,11 +13,23 @@
 	import Footer from '$lib/components/sections/Footer.svelte';
 
 	const description =
-		'Tawsif Rahman Shopnil — full-stack software engineer building Flutter, React, Laravel, Node.js, and AI-powered products in Dhaka, Bangladesh.';
+		'Tawsif Rahman Shopnil — full-stack developer and forward deployed engineer in Dhaka, Bangladesh, building Flutter, React, Laravel, Node.js, and LLM-powered products used in production.';
+
+	const jsonLd = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: profile.name,
+		jobTitle: profile.role,
+		url: profile.website,
+		address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+		sameAs: Object.values(profile.socials)
+	});
 </script>
 
 <svelte:head>
 	<title>{profile.name} — {profile.role}</title>
+	<link rel="canonical" href="{profile.website}/" />
+	{@html `<script type="application/ld+json">${jsonLd}</` + `script>`}
 	<meta name="description" content={description} />
 	<meta property="og:title" content="{profile.name} — {profile.role}" />
 	<meta property="og:description" content={description} />
@@ -30,7 +42,7 @@
 	<meta name="twitter:image" content="{profile.website}/og.png" />
 </svelte:head>
 
-<ScrollProgress class="bg-linear-to-r from-cyan-400 via-sky-500 to-blue-600" />
+<ScrollProgress class="bg-linear-to-r/oklch from-cyan-400 via-sky-500 to-blue-600" />
 <Navbar />
 
 <main>

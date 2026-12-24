@@ -59,7 +59,7 @@
 	<motion.div
 		class={cn(
 			'absolute aspect-square',
-			'bg-linear-to-l from-(--color-from) via-(--color-to) to-transparent',
+			'bg-linear-to-l/oklch from-(--color-from) via-(--color-to) to-transparent',
 			className
 		)}
 		style={beamStyle}

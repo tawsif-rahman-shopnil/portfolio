@@ -61,7 +61,7 @@
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="View {cert.name} credential on {cert.issuer}"
-					class="group border-border/60 bg-card/50 flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 {p.hoverBorder}"
+					class="group surface border-border/60 bg-card/50 flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 {p.hoverBorder}"
 				>
 					<!-- Credential preview (as it appears on the platform) -->
 					<div class="border-border/60 relative border-b p-5 {p.preview}">

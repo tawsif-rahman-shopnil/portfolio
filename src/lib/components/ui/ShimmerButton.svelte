@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { cn } from '$lib/utils';
 	import type { Snippet } from 'svelte';
-	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import type { HTMLAttributes } from 'svelte/elements';
 
-	interface ShimmerButtonProps extends HTMLButtonAttributes {
+	interface ShimmerButtonProps extends HTMLAttributes<HTMLElement> {
+		href?: string;
 		children: Snippet;
 		class?: string;
 		shimmerColor?: string;
@@ -15,6 +16,7 @@
 
 	let {
 		children,
+		href,
 		class: className,
 		shimmerColor = '#ffffff',
 		shimmerSize = '0.05em',
@@ -25,7 +27,9 @@
 	}: ShimmerButtonProps = $props();
 </script>
 
-<button
+<svelte:element
+	this={href ? 'a' : 'button'}
+	{href}
 	style="
 	--spread: 90deg;
 	--shimmer-color: {shimmerColor};
@@ -70,4 +74,4 @@
 	<div
 		class={cn('absolute inset-(--cut) -z-20 [border-radius:var(--radius)] [background:var(--bg)]')}
 	></div>
-</button>
+</svelte:element>

@@ -27,10 +27,10 @@
 	let mouseY = $derived(useMotionValue(-gradientSize));
 
 	let borderGradient = $derived(
-		useMotionTemplate`radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, ${gradientFrom}, ${gradientTo}, var(--border) 100%)`
+		useMotionTemplate`radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px in oklch, ${gradientFrom}, ${gradientTo}, var(--border) 100%)`
 	);
 	let overlayGradient = $derived(
-		useMotionTemplate`radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, ${gradientColor}, transparent 100%)`
+		useMotionTemplate`radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px in oklch, ${gradientColor}, transparent 100%)`
 	);
 
 	const reset = () => {
@@ -85,9 +85,9 @@
 		class="bg-border pointer-events-none absolute inset-0 rounded-[inherit] duration-300 group-hover:opacity-100"
 		style={{ background: borderGradient }}
 	/>
-	<div class="bg-card absolute inset-px rounded-[inherit]"></div>
+	<div class="bg-card surface absolute inset-px rounded-[calc(1rem-1px)]"></div>
 	<motion.div
-		class="pointer-events-none absolute inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+		class="pointer-events-none absolute inset-px rounded-[calc(1rem-1px)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
 		style={{ background: overlayGradient, opacity: gradientOpacity }}
 	/>
 	<div class="relative h-full">

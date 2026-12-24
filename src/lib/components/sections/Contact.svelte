@@ -4,6 +4,7 @@
 	import Meteors from '$lib/components/ui/Meteors.svelte';
 	import ShimmerButton from '$lib/components/ui/ShimmerButton.svelte';
 	import AuroraText from '$lib/components/ui/AuroraText.svelte';
+	import CopyButton from '$lib/components/ui/CopyButton.svelte';
 	import Mail from '@lucide/svelte/icons/mail';
 	import Linkedin from '@lucide/svelte/icons/linkedin';
 </script>
@@ -11,7 +12,7 @@
 <section id="contact" class="scroll-mt-24 px-6 py-24 md:py-32">
 	<BlurFade delay={0.1}>
 		<div
-			class="border-border/60 bg-card/40 relative mx-auto max-w-5xl overflow-hidden rounded-3xl border px-6 py-20 text-center md:py-28"
+			class="border-border/60 surface bg-card/40 relative mx-auto max-w-5xl overflow-hidden rounded-3xl border px-6 py-20 text-center md:py-28"
 		>
 			<Meteors number={25} />
 
@@ -24,19 +25,20 @@
 				> together
 			</h2>
 			<p class="text-muted-foreground mx-auto mt-5 max-w-xl text-base text-pretty md:text-lg">
-				Have a product idea, a role that fits, or just want to talk Flutter, React, or AI apps? My
+				Have a full-stack, AI, or forward deployed role, or a customer problem that needs building? My
 				inbox is always open.
 			</p>
 
 			<div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-				<a href="mailto:{profile.email}">
-					<ShimmerButton shimmerColor="#22d3ee" background="rgba(9, 9, 11, 1)" class="px-8">
+				<div class="flex items-center gap-2">
+					<ShimmerButton href="mailto:{profile.email}" shimmerColor="#22d3ee" background="rgba(9, 9, 11, 1)" class="px-8">
 						<span class="flex items-center gap-2 text-sm font-medium">
 							<Mail class="size-4" />
 							{profile.email}
 						</span>
 					</ShimmerButton>
-				</a>
+					<CopyButton text={profile.email} label="Copy email address" />
+				</div>
 				<a
 					href={profile.socials.linkedin}
 					target="_blank"

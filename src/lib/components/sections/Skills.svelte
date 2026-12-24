@@ -7,17 +7,13 @@
 		siFlutter,
 		siDart,
 		siReact,
-		siNextdotjs,
 		siTypescript,
 		siJavascript,
 		siTailwindcss,
-		siMui,
-		siRedux,
 		siReactquery,
 		siLaravel,
 		siPhp,
 		siNodedotjs,
-		siNestjs,
 		siExpress,
 		siFastapi,
 		siMysql,
@@ -32,6 +28,9 @@
 		siSupabase,
 		siJsonwebtokens,
 		siGithub,
+		siSvelte,
+		siPython,
+		siPrisma,
 		type SimpleIcon
 	} from 'simple-icons';
 
@@ -48,24 +47,23 @@
 		siFlutter,
 		siDart,
 		siReact,
-		siNextdotjs,
 		siTypescript,
 		siJavascript,
 		siTailwindcss,
-		siMui,
-		siRedux,
-		siReactquery
+		siReactquery,
+		siSvelte
 	];
 
 	const logoRow2: SimpleIcon[] = [
 		siLaravel,
 		siPhp,
 		siNodedotjs,
-		siNestjs,
 		siExpress,
+		siPython,
 		siFastapi,
 		siMysql,
 		siPostgresql,
+		siPrisma,
 		siDocker,
 		siGithubactions,
 		siGit
@@ -98,7 +96,7 @@
 	<div class="mx-auto max-w-6xl px-6">
 		<SectionHeading
 			eyebrow="Skills"
-			title="Tools I work with every day"
+			title="Tools I have shipped with"
 			subtitle="A full-stack toolkit spanning mobile, web, backend, databases, DevOps, and AI."
 		/>
 
@@ -106,7 +104,7 @@
 			{#each skillCategories as category, i (category.title)}
 				<BlurFade class="h-full" delay={0.1 + (i % 4) * 0.07}>
 					<div
-						class="border-border/60 bg-card/50 hover:border-cyan-500/40 h-full rounded-2xl border p-5 transition-colors"
+						class="border-border/60 surface bg-card/50 hover:border-cyan-500/40 h-full rounded-2xl border p-5 transition-colors"
 					>
 						<h3 class="font-display text-sm font-bold tracking-wide text-cyan-300 uppercase">
 							{category.title}
@@ -123,7 +121,9 @@
 	</div>
 
 	<BlurFade delay={0.2}>
-		<div class="relative mt-16 flex flex-col overflow-hidden">
+		<div
+			class="mt-16 flex flex-col overflow-hidden mask-[linear-gradient(90deg,transparent,#000_15%_85%,transparent)]"
+		>
 			<Marquee pauseOnHover class="[--duration:35s]">
 				{#each logoRow1 as icon (icon.title)}
 					{@render logoTile(icon)}
@@ -139,12 +139,6 @@
 					{@render logoTile(icon)}
 				{/each}
 			</Marquee>
-			<div
-				class="from-background pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-linear-to-r to-transparent"
-			></div>
-			<div
-				class="from-background pointer-events-none absolute inset-y-0 right-0 w-1/6 bg-linear-to-l to-transparent"
-			></div>
 		</div>
 	</BlurFade>
 </section>

@@ -14,7 +14,7 @@
 
 	<div class="grid gap-5 md:grid-cols-2">
 		<BlurFade delay={0.1}>
-			<div class="border-border/60 bg-card/50 h-full rounded-2xl border p-6">
+			<div class="border-border/60 surface bg-card/50 h-full rounded-2xl border p-6">
 				<div
 					class="flex size-10 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300"
 				>
@@ -38,7 +38,7 @@
 		</BlurFade>
 
 		<BlurFade delay={0.2}>
-			<div class="border-border/60 bg-card/50 h-full rounded-2xl border p-6">
+			<div class="border-border/60 surface bg-card/50 h-full rounded-2xl border p-6">
 				<div
 					class="flex size-10 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300"
 				>

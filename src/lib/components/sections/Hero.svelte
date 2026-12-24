@@ -48,7 +48,7 @@
 			>
 				<AnimatedShinyText class="inline-flex items-center gap-2 text-sm">
 					<MapPin class="size-3.5" />
-					{profile.location} · Open to opportunities
+					{profile.location} · Open to full-stack, AI & FDE roles
 				</AnimatedShinyText>
 			</div>
 		</BlurFade>
@@ -74,19 +74,17 @@
 				<span class="text-foreground font-medium">Flutter</span>,
 				<span class="text-foreground font-medium">React</span>,
 				<span class="text-foreground font-medium">Laravel</span> &
-				<span class="text-foreground font-medium">Node.js</span> — and I've shipped
-				<span class="text-foreground font-medium">AI-powered apps</span> used in production on the App
-				Store and Google Play.
+				<span class="text-foreground font-medium">Node.js</span> — and put
+				<span class="text-foreground font-medium">LLMs into real products</span>, from bank SMS parsing to
+				a model that runs entirely on your phone.
 			</p>
 		</BlurFade>
 
 		<BlurFade delay={0.5}>
 			<div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-				<a href="#projects">
-					<ShimmerButton shimmerColor="#22d3ee" background="rgba(9, 9, 11, 1)" class="px-8">
-						<span class="text-sm font-medium">Explore my work</span>
-					</ShimmerButton>
-				</a>
+				<ShimmerButton href="#projects" shimmerColor="#22d3ee" background="rgba(9, 9, 11, 1)" class="px-8">
+					<span class="text-sm font-medium">Explore my work</span>
+				</ShimmerButton>
 				<a
 					href={profile.resumeUrl}
 					download

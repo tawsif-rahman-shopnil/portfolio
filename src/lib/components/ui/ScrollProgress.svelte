@@ -13,7 +13,7 @@
 
 <motion.div
 	class={cn(
-		'fixed inset-x-0 top-0 z-50 h-1 origin-top-left bg-linear-to-r from-cyan-400 via-sky-500 to-blue-600',
+		'fixed inset-x-0 top-0 z-50 h-1 origin-top-left bg-linear-to-r/oklch from-cyan-400 via-sky-500 to-blue-600',
 		className
 	)}
 	style={{

@@ -8,7 +8,7 @@
 	<SectionHeading
 		eyebrow="Experience"
 		title="Where I've worked"
-		subtitle="2+ years shipping products used every day by restaurants, sales teams, healthcare providers, and securities firms across Bangladesh."
+		subtitle="3+ years shipping products used every day by restaurants, sales teams, healthcare providers, and securities firms across Bangladesh."
 	/>
 
 	<div class="relative space-y-10 md:space-y-12">

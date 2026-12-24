@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { cn } from '$lib/utils';
 
+	// Raise this when an image changes, so browsers fetch the new one instead of a saved copy
+	const VERSION = 2;
+
 	interface Props {
 		name: string;
 		/** File name in static/images/scenes: every device for the project, already composed */
@@ -22,7 +25,7 @@
 		class="absolute inset-0 -z-10 [background-image:radial-gradient(#7dd3fc_1px,transparent_1px)] [background-size:18px_18px] opacity-15"
 	></div>
 	<img
-		src="/images/scenes/{scene}.webp"
+		src="/images/scenes/{scene}.webp?v={VERSION}"
 		alt="{name} screens on real devices"
 		width="1200"
 		height="825"

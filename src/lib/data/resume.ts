@@ -12,7 +12,7 @@ export const profile = {
 	email: 'tawsif.rahman.shopnil@gmail.com',
 	website: 'https://tawsifrahmanshopnil.com',
 	summary:
-		'Full-stack developer and forward deployed engineer with 2+ years of professional experience shipping mobile, web, and backend systems with Flutter, React, Laravel, and Node.js for restaurants, healthcare, securities, and field sales. I have also designed, built, and published three apps on my own, with LLM features that range from cloud APIs to a model running on the device.',
+		'Full-stack developer and forward deployed engineer with 3+ years of professional experience shipping mobile, web, and backend systems with Flutter, React, Laravel, and Node.js for restaurants, healthcare, securities, and field sales. I have also designed, built, and published three apps on my own, with LLM features that range from cloud APIs to a model running on the device.',
 	resumeUrl: '/TRSCV.pdf',
 	socials: {
 		github: 'https://github.com/tawsif-rahman-shopnil',
@@ -23,7 +23,7 @@ export const profile = {
 };
 
 export const stats = [
-	{ value: 2, suffix: '+', label: 'Years of experience' },
+	{ value: 3, suffix: '+', label: 'Years of experience' },
 	{ value: 8, suffix: '+', label: 'Apps live on App Store & Play' },
 	{ value: 10, suffix: '+', label: 'Products shipped to production' },
 	{ value: 10, suffix: '', label: 'Securities firms on ZAB BOT' }

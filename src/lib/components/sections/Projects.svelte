@@ -7,7 +7,7 @@
 	import Github from '@lucide/svelte/icons/github';
 	import DeviceShots from '$lib/components/ui/DeviceShots.svelte';
 	import Tilt from '$lib/components/ui/Tilt.svelte';
-	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import StoreButtons from '$lib/components/ui/StoreButtons.svelte';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
 </script>
 
@@ -18,88 +18,67 @@
 		subtitle="Apps I designed, developed, and published on my own — live on the stores right now."
 	/>
 
-	<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+	<div class="mx-auto grid max-w-md auto-rows-fr gap-6 lg:max-w-none lg:grid-cols-3">
 		{#each independentApps as app, i (app.name)}
 			<BlurFade class="h-full" delay={0.15 + i * 0.1}>
 				<Tilt class="h-full">
-				<div
-					class="surface border-border/60 bg-card/50 relative flex h-full flex-col overflow-hidden rounded-2xl border"
-				>
-					<BorderBeam size={80} duration={7} delay={i * 3.5} colorFrom="#00e5ff" colorTo="#2563eb" />
-
-					{#if app.screens}
-						<DeviceShots
-							name={app.name}
-							screens={app.screens}
-							accent={app.accent}
-							class="border-border/60 aspect-[5/4] border-b"
-						/>
-					{/if}
-					<div class="flex flex-1 flex-col p-6 md:p-7">
-
-					<div class="flex items-center gap-2">
-						<Sparkles class="size-4 text-cyan-400" />
-						<p class="font-mono text-xs tracking-wider text-cyan-300 uppercase">{app.badge}</p>
-					</div>
-
-					<h3 class="font-display mt-4 text-2xl font-bold md:text-3xl">{app.name}</h3>
-					<p class="text-muted-foreground mt-1 text-sm font-medium">{app.tagline}</p>
-
-					<p
-						class="text-muted-foreground mt-4 flex-1 text-sm leading-relaxed text-pretty md:text-[15px]"
+					<article
+						class="surface border-border/60 bg-card/50 hover:border-cyan-400/40 relative flex h-full flex-col overflow-hidden rounded-2xl border transition-colors"
 					>
-						{app.description}
-					</p>
+						<BorderBeam size={80} duration={7} delay={i * 3.5} colorFrom="#00e5ff" colorTo="#2563eb" />
 
-					<div class="mt-5 flex flex-wrap gap-2">
-						{#each app.tech as tech (tech)}
-							<span
-								class="border-border/60 bg-secondary/40 text-muted-foreground rounded-full border px-3 py-1 font-mono text-xs"
-							>
-								{tech}
-							</span>
-						{/each}
-					</div>
+						{#if app.scene}
+							<DeviceShots
+								name={app.name}
+								scene={app.scene}
+								accent={app.accent}
+								class="border-border/60 border-b"
+							/>
+						{/if}
 
-					<div class="mt-6 flex flex-wrap items-center gap-2.5">
-						{#if app.appStore}
-							<a
-								href={app.appStore}
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="Download {app.name} on the App Store"
-								class="transition-all hover:-translate-y-0.5 hover:opacity-90"
+						<div class="flex flex-1 flex-col p-6">
+							<p
+								class="flex items-center gap-2 font-mono text-[11px] tracking-wider text-cyan-300 uppercase"
 							>
-								<img src="/images/app-store.svg" alt="Download on the App Store" class="h-9 w-auto" />
-							</a>
-						{/if}
-						{#if app.playStore}
-							<a
-								href={app.playStore}
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="Get {app.name} on Google Play"
-								class="transition-all hover:-translate-y-0.5 hover:opacity-90"
-							>
-								<img src="/images/google-play.svg" alt="Get it on Google Play" class="h-9 w-auto" />
-							</a>
-						{/if}
-						{#if app.page}
-							<a
-								href={app.page}
-								rel="external"
-								aria-label="Learn more about {app.name}"
-								class="group/more inline-flex items-center gap-1 text-sm font-medium text-cyan-300"
-							>
-								Learn more
-								<ArrowRight
-									class="size-4 transition-transform duration-200 group-hover/more:translate-x-1"
-								/>
-							</a>
-						{/if}
-					</div>
-					</div>
-				</div>
+								<Sparkles class="size-3.5 shrink-0 text-cyan-400" />
+								{app.badge}
+							</p>
+
+							<h3 class="font-display mt-3 text-2xl font-bold">
+								<!-- The link covers the whole card; the store badges sit above it. -->
+								<a
+									href={app.page}
+									rel="external"
+									class="after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-cyan-400 focus-visible:after:ring-inset"
+								>
+									{app.name}
+								</a>
+							</h3>
+							<p class="text-muted-foreground mt-1 text-sm font-medium">{app.tagline}</p>
+
+							<p class="text-muted-foreground mt-4 flex-1 text-sm leading-relaxed text-pretty">
+								{app.description}
+							</p>
+
+							<div class="mt-5 flex flex-wrap gap-1.5">
+								{#each app.tech as tech (tech)}
+									<span
+										class="border-border/60 bg-secondary/40 text-muted-foreground rounded-full border px-2.5 py-1 font-mono text-[11px]"
+									>
+										{tech}
+									</span>
+								{/each}
+							</div>
+
+							<StoreButtons
+								name={app.name}
+								playStore={app.playStore}
+								appStore={app.appStore}
+								website={app.page}
+								class="border-border/60 mt-5 border-t pt-5"
+							/>
+						</div>
+					</article>
 				</Tilt>
 			</BlurFade>
 		{/each}
@@ -122,13 +101,12 @@
 						gradientTo="#22d3ee"
 					>
 						<div class="flex h-full flex-col">
-							{#if project.screens}
+							{#if project.scene}
 								<DeviceShots
 									name={project.name}
-									screens={project.screens}
+									scene={project.scene}
 									accent={project.accent}
-									wide={project.wide}
-									class="border-border/60 aspect-[16/11] rounded-t-2xl border-b"
+									class="border-border/60 rounded-t-2xl border-b"
 								/>
 							{/if}
 							<div class="flex flex-1 flex-col p-6">
@@ -151,41 +129,13 @@
 							</div>
 
 							{#if project.website || project.appStore || project.playStore}
-								<div class="border-border/60 mt-4 flex flex-nowrap items-center gap-2.5 border-t pt-3.5">
-									{#if project.website}
-										<a
-											href={project.website}
-											target="_blank"
-											rel="noopener noreferrer"
-											aria-label="Visit the {project.name} website"
-											class="min-w-0 max-w-[6.8rem] flex-1 transition-all hover:-translate-y-0.5 hover:opacity-90"
-										>
-											<img src="/images/website.svg" alt="Visit website" class="h-auto w-full" />
-										</a>
-									{/if}
-									{#if project.appStore}
-										<a
-											href={project.appStore}
-											target="_blank"
-											rel="noopener noreferrer"
-											aria-label="Download {project.name} on the App Store"
-											class="min-w-0 max-w-[6.8rem] flex-1 transition-all hover:-translate-y-0.5 hover:opacity-90"
-										>
-											<img src="/images/app-store.svg" alt="Download on the App Store" class="h-auto w-full" />
-										</a>
-									{/if}
-									{#if project.playStore}
-										<a
-											href={project.playStore}
-											target="_blank"
-											rel="noopener noreferrer"
-											aria-label="Get {project.name} on Google Play"
-											class="min-w-0 max-w-[6.8rem] flex-1 transition-all hover:-translate-y-0.5 hover:opacity-90"
-										>
-											<img src="/images/google-play.svg" alt="Get it on Google Play" class="h-auto w-full" />
-										</a>
-									{/if}
-								</div>
+								<StoreButtons
+									name={project.name}
+									website={project.website}
+									appStore={project.appStore}
+									playStore={project.playStore}
+									class="border-border/60 mt-4 border-t pt-4"
+								/>
 							{/if}
 							</div>
 						</div>

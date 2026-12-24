@@ -52,7 +52,7 @@ export const experience: ExperienceItem[] = [
 			'Delivered Amar Mahallah — a hyperlocal marketplace connecting neighborhood vendors with local customers via proximity matching.',
 			'Built My Gazi for Gazi Group: Territory Sales Officer tracking, secondary sales reporting, payroll, leave, and attendance modules. Worked on the Petronas Sales Force app for the same field-sales workflow.',
 			'Worked on ZAB Prottoy and ZAB BOT, view-only investor apps for First Capital Securities and 10 other securities firms.',
-			'Built the Enterprise Bill Tracking System (Laravel + React) from scratch — procurement management tracking POs, GRNs, and SRNs.',
+			'Built the Enterprise Bill Tracking System (Laravel + React) from scratch — procurement management tracking POs, GRNs, and SRNs — and the Unimart Customer Portal for invoice-linked customer registration.',
 			'Fully developed eJOTNO end-to-end — a healthcare platform connecting users with verified doctors and caregivers.',
 			'Improved backend query performance via MySQL indexing; supported Docker-based CI/CD pipelines and AWS RDS configuration.'
 		],
@@ -66,7 +66,7 @@ export const experience: ExperienceItem[] = [
 		type: 'On-site',
 		highlights: [
 			'Built the complete Laravel + React admin panel for Courtside Bangladesh — venue, event, booking, and ticketing management with RBAC.',
-			'Contributed to the Flutter user booking app and the Flutter Cashier POS app.',
+			'Built the Flutter user booking app and the Flutter Cashier POS app.',
 			'Contributed to debugging, performance optimization, and backend improvements across internal products.'
 		],
 		tech: ['Laravel', 'React', 'Flutter', 'RBAC']
@@ -98,10 +98,8 @@ export interface Project {
 	github?: string;
 	featured?: boolean;
 	badge?: string;
-	/** Device images in static/images/screens, front phone last */
-	screens?: string[];
-	/** The screen is a desktop window rather than a phone */
-	wide?: boolean;
+	/** Composed device image in static/images/scenes */
+	scene?: string;
 	/** Accent colour behind the devices */
 	accent?: string;
 }
@@ -109,65 +107,65 @@ export interface Project {
 export const independentApps: Project[] = [
 	{
 		name: 'Pocket Hishab',
-		screens: ['pocket-hishab-2', 'pocket-hishab-3', 'pocket-hishab-1'],
+		scene: 'pocket-hishab',
 		accent: '#22c55e',
-		tagline: 'AI-Powered Personal Finance App',
+		tagline: 'Personal finance for Bangladesh',
 		description:
-			'A personal finance app that turns bKash, Nagad, Rocket, and bank SMS into structured transactions, using Gemini with a rule-based parser as fallback. Unclear entries wait for user review. Also includes AI spending insights, wallets, budgets, a saving score, and biometric app lock.',
+			'Turns bKash, Nagad, Rocket, and bank SMS into structured transactions with Gemini, backed by a rule-based parser. Includes wallets, budgets, AI spending insights, and a biometric app lock.',
 		tech: ['Flutter', 'Supabase', 'Gemini AI'],
 		appStore: 'https://apps.apple.com/us/app/pocket-hishab/id6759366572',
 		playStore: 'https://play.google.com/store/apps/details?id=com.mtrs.pocket_hishab',
 		page: '/apps/pocket-hishab/',
 		featured: true,
-		badge: 'Independent · Live on both stores'
+		badge: 'Live on both stores'
 	},
 	{
-		name: 'HabitUp: Habit Tracker',
-		screens: ['habitup-2', 'habitup-3', 'habitup-1'],
+		name: 'HabitUp',
+		scene: 'habitup',
 		accent: '#a3c63a',
 		tagline: 'Small habits. A fuller life.',
 		description:
-			'Independently built and published a habit tracker with flexible daily planning, focus timers, and a Rescue Ladder for smaller steps or planned rest days. Tracks consistency, streaks, and full versus starter efforts across 7, 30, and 90 days, with alarms, quiet hours, and accountability mates. An opt-in AI Mate runs an LLM behind a Supabase Edge Function.',
-		tech: ['Flutter', 'Supabase', 'Edge Functions', 'LLM'],
+			'Flexible habit planning with focus timers, alarms, and a Rescue Ladder for smaller steps or planned rest days. Tracks consistency over 7, 30, and 90 days, with an optional AI Mate.',
+		tech: ['Flutter', 'Supabase', 'LLM'],
 		playStore: 'https://play.google.com/store/apps/details?id=com.mtrs.habit_ai',
 		page: '/apps/habitup/',
 		featured: true,
-		badge: 'Independent · Live on Google Play'
+		badge: 'Live on Google Play'
 	},
 	{
 		name: 'Decode',
-		screens: ['decode-1', 'decode-3', 'decode-2'],
+		scene: 'decode',
 		accent: '#8b7bff',
-		tagline: 'Private, On-Device AI',
+		tagline: 'Private AI that runs on your phone',
 		description:
-			'Analyzes texts, chat screenshots, and everyday situations with Gemma 4 running on the phone through llama.cpp, so analysis needs no cloud AI. The model download is pinned to an exact version and verified by SHA-256, and saved history is encrypted. It separates facts from assumptions instead of guessing.',
-		tech: ['Flutter', 'Gemma 4', 'llama.cpp', 'SQLCipher'],
+			'Analyzes messages, chat screenshots, and everyday situations with Gemma 4 running on the phone, so no cloud AI is needed. Separates facts from assumptions and encrypts saved history.',
+		tech: ['Flutter', 'Gemma 4', 'llama.cpp'],
 		playStore: 'https://play.google.com/store/apps/details?id=com.mtrs.decode',
 		page: '/apps/decode/',
 		featured: true,
-		badge: 'Independent · Live on Google Play'
+		badge: 'Live on Google Play'
 	}
 ];
 
 export const projects: Project[] = [
 	{
 		name: 'TourifyX',
-		screens: ['tourifyx-2', 'tourifyx-1'],
+		scene: 'tourifyx',
 		accent: '#d9a24a',
 		tagline: 'Travel Marketplace & Tour Booking',
 		description:
-			'Built end-to-end with a Flutter traveler app, React admin panel, and Node.js + Prisma API. Connects travelers with curated local and international tours and verified agencies, with destination, budget, duration, and mood filters, detailed itineraries and reviews, local wishlists, phone OTP sign-in, booking management, custom tour requests, and travel notifications.',
+			'Built end-to-end with a Flutter traveler app, React admin panel, and Node.js + Prisma API. Travelers find curated tours from verified agencies, compare itineraries and reviews, and book or request custom trips.',
 		tech: ['Flutter', 'React', 'Node.js', 'Prisma', 'MySQL'],
 		appStore: 'https://apps.apple.com/us/app/wandernest/id6785061278',
 		playStore: 'https://play.google.com/store/apps/details?id=com.binaryans.wandernest'
 	},
 	{
 		name: 'UniDash',
-		screens: ['unidash-2', 'unidash-1'],
+		scene: 'unidash',
 		accent: '#6d3bff',
 		tagline: 'Multi-Vendor Restaurant Ordering Platform',
 		description:
-			'Developed the UniDash 360 website and solely built the rider delivery app, real-time order display for TV/kitchen screens, web admin panel, and Node.js menu-sync microservice. Collaborated on the KIOSK app, customer app, and Laravel backend. The customer app is live on the App Store and Google Play.',
+			'Built the website, web admin panel, rider app, order display for TV and kitchen screens, and Node.js menu-sync service. Collaborated on the customer app, kiosk app, and Laravel backend.',
 		tech: ['Flutter', 'React', 'Laravel', 'Node.js'],
 		website: 'https://unidash360.com/',
 		appStore: 'https://apps.apple.com/us/app/unidash-360/id6806720093',
@@ -175,29 +173,30 @@ export const projects: Project[] = [
 	},
 	{
 		name: 'Amar Mahallah',
-		screens: ['amar-mahallah-4', 'amar-mahallah-1'],
+		scene: 'amar-mahallah',
 		accent: '#10b46a',
 		tagline: 'Hyperlocal Marketplace',
 		description:
 			'Neighborhood vendor discovery with proximity matching; shared API across mobile and web; full cart, auth, and order management flows.',
 		tech: ['Flutter', 'Laravel', 'React'],
+		website: 'https://amarmahallah.com/',
 		appStore: 'https://apps.apple.com/ng/app/amar-mahallah/id6737305293',
 		playStore: 'https://play.google.com/store/apps/details?id=com.amar_mahallah.amar_mahallah'
 	},
 	{
 		name: 'Courtside Bangladesh',
-		screens: ['courtside-gaming', 'courtside-tickets'],
+		scene: 'courtside',
 		accent: '#1f8a57',
 		tagline: 'Sports & Dining Experience Zone',
 		description:
-			'Built the complete Laravel + React admin panel for venue, event, booking, and ticketing management with RBAC; contributed to the Flutter booking app and Cashier POS app.',
+			'Built the complete Laravel + React admin panel for venue, event, booking, and ticketing management with RBAC, along with the Flutter booking app and the Cashier POS app.',
 		tech: ['Flutter', 'Laravel', 'React'],
 		appStore: 'https://apps.apple.com/us/app/courtside-bangladesh/id6476599293',
 		playStore: 'https://play.google.com/store/apps/details?id=com.osl.courtside'
 	},
 	{
 		name: 'My Gazi',
-		screens: ['my-gazi-dashboard', 'my-gazi-home'],
+		scene: 'my-gazi',
 		accent: '#2b8fe0',
 		tagline: 'Sales & Workforce Management — Gazi Group',
 		description:
@@ -208,19 +207,19 @@ export const projects: Project[] = [
 	},
 	{
 		name: 'eJOTNO',
-		screens: ['ejotno-doctors', 'ejotno-home'],
+		scene: 'ejotno',
 		accent: '#3b82f6',
 		tagline: 'Healthcare Platform',
 		description:
 			'Fully developed end-to-end: cross-platform Flutter app connecting users with verified doctors and caregivers; role-based secure workflows for patients, doctors, and admins.',
-		tech: ['Flutter', 'Laravel'],
+		tech: ['Flutter', 'Laravel', 'React'],
+		website: 'https://ejotno.com/',
 		appStore: 'https://apps.apple.com/us/app/ejotno/id6741751239',
 		playStore: 'https://play.google.com/store/apps/details?id=com.osl.ejotno'
 	},
 	{
 		name: 'Enterprise Bill Tracking',
-		screens: ['bill-window'],
-		wide: true,
+		scene: 'bill-tracking',
 		accent: '#f0602b',
 		tagline: 'Procurement Management',
 		description:
@@ -229,7 +228,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: 'ZAB Prottoy',
-		screens: ['zab-market', 'zab-stock'],
+		scene: 'zab-prottoy',
 		accent: '#2f9e78',
 		tagline: 'Investor App — First Capital Securities Ltd.',
 		description:
@@ -239,7 +238,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: 'ZAB BOT',
-		screens: ['zab-dashboard', 'zab-market'],
+		scene: 'zab-bot',
 		accent: '#e8793a',
 		tagline: 'Investor App for Securities Firms',
 		description:
@@ -249,23 +248,31 @@ export const projects: Project[] = [
 	},
 	{
 		name: 'Petronas Sales Force',
-		screens: ['petronas-dashboard', 'petronas-home'],
+		scene: 'petronas',
 		accent: '#0fb3a0',
 		tagline: 'Field Sales — Petronas Lubricants, Bangladesh',
 		description:
-			'Sales force app for field teams and their approvers: customer orders, targets, deposits, attendance, and leave.',
-		tech: ['Flutter', 'REST API'],
+			'Sales force app for field teams and their approvers: customer orders, targets, deposits, attendance, and leave. Also built the web panel for mechanic records and reports.',
+		tech: ['Flutter', 'PHP', 'REST API'],
 		playStore: 'https://play.google.com/store/apps/details?id=com.osl.petronas_project'
 	},
 	{
 		name: 'Orange MPOS',
-		screens: ['pos-window'],
-		wide: true,
+		scene: 'orange-mpos',
 		accent: '#f0762b',
 		tagline: 'Cloud Web POS & Android POS',
 		description:
 			'Restaurant web POS with table orders, kitchen order tickets, item management, and cash or card payment, plus a Flutter POS client for Sunmi hardware synchronized over REST.',
 		tech: ['PHP', 'JavaScript', 'SQL Server', 'Flutter']
+	},
+	{
+		name: 'Unimart Customer Portal',
+		scene: 'unimart',
+		accent: '#f0602b',
+		tagline: 'Customer Registration — Unimart',
+		description:
+			'Web portal that registers a customer against a store invoice, with district and area lookup, age validation, and duplicate mobile and invoice checks.',
+		tech: ['PHP', 'JavaScript', 'SQL Server']
 	}
 ];
 

@@ -9,8 +9,8 @@
 <section id="about" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 md:py-32">
 	<SectionHeading
 		eyebrow="About"
-		title="Engineer across the full product lifecycle"
-		subtitle="From architecture and API design to deployment and post-release support."
+		title="From customer problem to production"
+		subtitle="Architecture, API design, build, deployment, and support after launch."
 	/>
 
 	<div class="grid gap-12 md:grid-cols-2 md:gap-16">
@@ -39,7 +39,7 @@
 					</span>
 					<span class="text-sm">
 						<span class="text-muted-foreground">Currently</span>
-						<span class="font-medium">Junior Software Engineer @ OSL, United Group</span>
+						<span class="font-medium">Junior Software Engineer @ Orange Solutions Ltd.</span>
 					</span>
 					<Briefcase class="text-muted-foreground size-4" />
 				</div>
@@ -50,7 +50,7 @@
 			{#each stats as stat, i (stat.label)}
 				<BlurFade class="h-full" delay={0.15 + i * 0.1}>
 					<div
-						class="border-border/60 bg-card/50 hover:border-border h-full rounded-2xl border p-6 transition-colors"
+						class="border-border/60 surface bg-card/50 hover:border-border h-full rounded-2xl border p-6 transition-colors"
 					>
 						<NumberTicker
 							value={stat.value}

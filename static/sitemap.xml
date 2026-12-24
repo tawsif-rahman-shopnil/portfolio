@@ -1,7 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tawsifrahmanshopnil.com/</loc></url>
-  <url><loc>https://tawsifrahmanshopnil.com/apps/pocket-hishab/</loc></url>
-  <url><loc>https://tawsifrahmanshopnil.com/apps/habitup/</loc></url>
-  <url><loc>https://tawsifrahmanshopnil.com/apps/decode/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://tawsifrahmanshopnil.com/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://tawsifrahmanshopnil.com/apps/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://tawsifrahmanshopnil.com/apps/pocket-hishab/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://tawsifrahmanshopnil.com/images/projects/pocket-hishab.jpg</image:loc></image:image>
+    <image:image><image:loc>https://tawsifrahmanshopnil.com/images/apps/pocket-hishab-home.webp</image:loc></image:image>
+    <image:image><image:loc>https://tawsifrahmanshopnil.com/images/apps/pocket-hishab-stats.webp</image:loc></image:image>
+    <image:image><image:loc>https://tawsifrahmanshopnil.com/images/apps/pocket-hishab-add.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tawsifrahmanshopnil.com/apps/habitup/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://tawsifrahmanshopnil.com/images/projects/habitup.jpg</image:loc></image:image>
+    <image:image><image:loc>https://tawsifrahmanshopnil.com/images/apps/habitup-today.webp</image:loc></image:image>
+    <image:image><image:loc>https://tawsifrahmanshopnil.com/images/apps/habitup-focus.webp</image:loc></image:image>
+    <image:image><image:loc>https://tawsifrahmanshopnil.com/images/apps/habitup-progress.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tawsifrahmanshopnil.com/apps/decode/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://tawsifrahmanshopnil.com/images/projects/decode.jpg</image:loc></image:image>
+    <image:image><image:loc>https://tawsifrahmanshopnil.com/images/apps/decode-home.webp</image:loc></image:image>
+    <image:image><image:loc>https://tawsifrahmanshopnil.com/images/apps/decode-draft.webp</image:loc></image:image>
+    <image:image><image:loc>https://tawsifrahmanshopnil.com/images/apps/decode-situation.webp</image:loc></image:image>
+  </url>
 </urlset>

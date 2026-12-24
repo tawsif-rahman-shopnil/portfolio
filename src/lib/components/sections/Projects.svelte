@@ -15,7 +15,7 @@
 	<SectionHeading
 		eyebrow="Independent Apps"
 		title="Built, shipped & maintained solo"
-		subtitle="Apps I designed, developed, and published on my own — live on the stores right now."
+		subtitle="Apps I designed, developed, and published on my own — live on the stores right now. Open a card for the guide."
 	/>
 
 	<div class="mx-auto grid max-w-md auto-rows-fr gap-6 lg:max-w-none lg:grid-cols-3">
@@ -48,7 +48,6 @@
 								<!-- The link covers the whole card; the store badges sit above it. -->
 								<a
 									href={app.page}
-									rel="external"
 									class="after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-cyan-400 focus-visible:after:ring-inset"
 								>
 									{app.name}
@@ -74,7 +73,7 @@
 								name={app.name}
 								playStore={app.playStore}
 								appStore={app.appStore}
-								website={app.page}
+								cols={2}
 								class="border-border/60 mt-5 border-t pt-5"
 							/>
 						</div>

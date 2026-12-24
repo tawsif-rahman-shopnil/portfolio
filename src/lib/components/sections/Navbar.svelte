@@ -3,6 +3,9 @@
 	import X from '@lucide/svelte/icons/x';
 	import IconSwap from '$lib/components/ui/IconSwap.svelte';
 
+	/** '/' on pages other than the homepage, so the links lead back to its sections */
+	let { base = '' }: { base?: string } = $props();
+
 	const links = [
 		{ label: 'About', href: '#about' },
 		{ label: 'Experience', href: '#experience' },
@@ -34,7 +37,7 @@
 			{#each links as link (link.href)}
 				<li>
 					<a
-						href={link.href}
+						href={base + link.href}
 						class="text-muted-foreground hover:text-foreground hover:bg-accent/60 rounded-[calc(1rem-0.5rem)] px-3 py-1.5 text-sm transition-colors"
 					>
 						{link.label}
@@ -69,7 +72,7 @@
 				{#each links as link (link.href)}
 					<li>
 						<a
-							href={link.href}
+							href={base + link.href}
 							onclick={() => (open = false)}
 							class="text-muted-foreground hover:text-foreground hover:bg-accent/60 block rounded-[calc(1rem-0.5rem)] px-3 py-2.5 text-right text-sm transition-colors"
 						>

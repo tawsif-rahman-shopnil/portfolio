@@ -6,10 +6,12 @@
 		/** File name in static/images/scenes: every device for the project, already composed */
 		scene: string;
 		accent?: string;
+		/** Load right away, for an image at the top of a page */
+		eager?: boolean;
 		class?: string;
 	}
 
-	let { name, scene, accent = '#0ea5e9', class: className }: Props = $props();
+	let { name, scene, accent = '#0ea5e9', eager = false, class: className }: Props = $props();
 </script>
 
 <div
@@ -24,7 +26,8 @@
 		alt="{name} screens on real devices"
 		width="1200"
 		height="825"
-		loading="lazy"
+		loading={eager ? 'eager' : 'lazy'}
+		fetchpriority={eager ? 'high' : undefined}
 		decoding="async"
 		class="h-full w-full object-contain transition-transform duration-500 ease-out group-hover/shots:-translate-y-1.5 motion-reduce:transition-none"
 	/>

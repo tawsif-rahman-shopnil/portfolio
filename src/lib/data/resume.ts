@@ -50,7 +50,7 @@ export const experience: ExperienceItem[] = [
 			'Contributed to UniDash, a multi-vendor restaurant ordering platform — developed the UniDash 360 website and solely built the rider delivery Flutter app, the real-time order display system for TV screens, the web admin panel, and the Node.js menu-sync microservice.',
 			'Collaborated on the KIOSK self-ordering Flutter app (live at every Station by Chef’s Table outlet, with automatic KOT printing on Sunmi V2s Plus), the customer Flutter app, and the Laravel REST backend.',
 			'Delivered Amar Mahallah — a hyperlocal marketplace connecting neighborhood vendors with local customers via proximity matching.',
-			'Built My Gazi for Gazi Group: Territory Sales Officer tracking, secondary sales reporting, payroll, leave, and attendance modules. Worked on the Petronas Sales Force app for the same field-sales workflow.',
+			'Built My Gazi for Gazi Group: Territory Sales Officer tracking, secondary sales reporting, payroll, leave, and attendance modules. Worked on the Petronas Sales Force app for United Lube Oil Ltd., with the same field-sales workflow.',
 			'Worked on ZAB Prottoy and ZAB BOT, view-only investor apps for First Capital Securities and 10 other securities firms.',
 			'Built the Enterprise Bill Tracking System (Laravel + React) from scratch — procurement management tracking POs, GRNs, and SRNs — and the Unimart Customer Portal for invoice-linked customer registration.',
 			'Fully developed eJOTNO end-to-end — a healthcare platform connecting users with verified doctors and caregivers.',
@@ -149,17 +149,6 @@ export const independentApps: Project[] = [
 
 export const projects: Project[] = [
 	{
-		name: 'TourifyX',
-		scene: 'tourifyx',
-		accent: '#d9a24a',
-		tagline: 'Travel Marketplace & Tour Booking',
-		description:
-			'Built end-to-end with a Flutter traveler app, React admin panel, and Node.js + Prisma API. Travelers find curated tours from verified agencies, compare itineraries and reviews, and book or request custom trips.',
-		tech: ['Flutter', 'React', 'Node.js', 'Prisma', 'MySQL'],
-		appStore: 'https://apps.apple.com/us/app/wandernest/id6785061278',
-		playStore: 'https://play.google.com/store/apps/details?id=com.binaryans.wandernest'
-	},
-	{
 		name: 'UniDash',
 		scene: 'unidash',
 		accent: '#6d3bff',
@@ -170,6 +159,17 @@ export const projects: Project[] = [
 		website: 'https://unidash360.com/',
 		appStore: 'https://apps.apple.com/us/app/unidash-360/id6806720093',
 		playStore: 'https://play.google.com/store/apps/details?id=com.unidash360byOSL.unidash_app'
+	},
+	{
+		name: 'TourifyX',
+		scene: 'tourifyx',
+		accent: '#d9a24a',
+		tagline: 'Travel Marketplace & Tour Booking',
+		description:
+			'Built end-to-end with a Flutter traveler app, React admin panel, and Node.js + Prisma API. Travelers find curated tours from verified agencies, compare itineraries and reviews, and book or request custom trips.',
+		tech: ['Flutter', 'React', 'Node.js', 'Prisma', 'MySQL'],
+		appStore: 'https://apps.apple.com/us/app/wandernest/id6785061278',
+		playStore: 'https://play.google.com/store/apps/details?id=com.binaryans.wandernest'
 	},
 	{
 		name: 'Amar Mahallah',
@@ -250,9 +250,9 @@ export const projects: Project[] = [
 		name: 'Petronas Sales Force',
 		scene: 'petronas',
 		accent: '#0fb3a0',
-		tagline: 'Field Sales — Petronas Lubricants, Bangladesh',
+		tagline: 'Field Sales — United Lube Oil Ltd.',
 		description:
-			'Sales force app for field teams and their approvers: customer orders, targets, deposits, attendance, and leave. Also built the web panel for mechanic records and reports.',
+			'Sales force app for United Lube Oil Ltd., the PETRONAS lubricants distributor in Bangladesh. Field teams and their approvers handle customer orders, targets, deposits, attendance, and leave. Also built the web panel for mechanic records and reports.',
 		tech: ['Flutter', 'PHP', 'REST API'],
 		playStore: 'https://play.google.com/store/apps/details?id=com.osl.petronas_project'
 	},

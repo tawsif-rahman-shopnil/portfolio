@@ -48,7 +48,7 @@
 			>
 				<AnimatedShinyText class="inline-flex items-center gap-2 text-sm">
 					<MapPin class="size-3.5" />
-					{profile.location} · Open to full-stack, AI & FDE roles
+					{profile.location} · Open to work
 				</AnimatedShinyText>
 			</div>
 		</BlurFade>

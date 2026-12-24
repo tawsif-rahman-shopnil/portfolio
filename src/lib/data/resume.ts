@@ -47,16 +47,16 @@ export const experience: ExperienceItem[] = [
 		period: 'Mar 2024 — Present',
 		type: 'On-site · Full-time',
 		highlights: [
-			'Contributed to UniDash, a multi-vendor restaurant ordering platform — developed the UniDash 360 website and solely built the rider delivery Flutter app, the real-time order display system for TV/kitchen screens, the web admin panel, and the Node.js menu-sync microservice.',
-			'Collaborated on the KIOSK self-ordering Flutter app (live at Station by Chef’s Table), the customer Flutter app, and the Laravel REST backend.',
+			'Contributed to UniDash, a multi-vendor restaurant ordering platform — developed the UniDash 360 website and solely built the rider delivery Flutter app, the real-time order display system for TV screens, the web admin panel, and the Node.js menu-sync microservice.',
+			'Collaborated on the KIOSK self-ordering Flutter app (live at every Station by Chef’s Table outlet, with automatic KOT printing on Sunmi V2s Plus), the customer Flutter app, and the Laravel REST backend.',
 			'Delivered Amar Mahallah — a hyperlocal marketplace connecting neighborhood vendors with local customers via proximity matching.',
 			'Built My Gazi for Gazi Group: Territory Sales Officer tracking, secondary sales reporting, payroll, leave, and attendance modules. Worked on the Petronas Sales Force app for the same field-sales workflow.',
 			'Worked on ZAB Prottoy and ZAB BOT, view-only investor apps for First Capital Securities and 10 other securities firms.',
 			'Built the Enterprise Bill Tracking System (Laravel + React) from scratch — procurement management tracking POs, GRNs, and SRNs — and the Unimart Customer Portal for invoice-linked customer registration.',
 			'Fully developed eJOTNO end-to-end — a healthcare platform connecting users with verified doctors and caregivers.',
-			'Improved backend query performance via MySQL indexing; supported Docker-based CI/CD pipelines and AWS RDS configuration.'
+			'Improved backend query performance via MySQL indexing; supported CI/CD pipelines and AWS RDS configuration.'
 		],
-		tech: ['Flutter', 'React', 'Laravel', 'Node.js', 'MySQL', 'Docker', 'AWS']
+		tech: ['Flutter', 'React', 'Laravel', 'Node.js', 'MySQL', 'AWS']
 	},
 	{
 		title: 'Software Development Intern',
@@ -80,7 +80,7 @@ export const experience: ExperienceItem[] = [
 		highlights: [
 			'Developed and published Flutter and native Android applications to the Google Play Store.',
 			'Built React admin dashboards backed by Laravel REST APIs; integrated Firebase authentication and push notifications.',
-			'Automated build and deploy workflows via Docker and GitHub Actions CI/CD.'
+			'Automated build and deploy workflows via GitHub Actions CI/CD.'
 		],
 		tech: ['Flutter', 'Android', 'React', 'Laravel', 'Firebase', 'GitHub Actions']
 	}
@@ -165,7 +165,7 @@ export const projects: Project[] = [
 		accent: '#6d3bff',
 		tagline: 'Multi-Vendor Restaurant Ordering Platform',
 		description:
-			'Built the website, web admin panel, rider app, order display for TV and kitchen screens, and Node.js menu-sync service. Collaborated on the customer app, kiosk app, and Laravel backend.',
+			'Built the website, web admin panel, rider app, order display for TV screens, and Node.js menu-sync service. Collaborated on the customer app, kiosk app, and Laravel backend.',
 		tech: ['Flutter', 'React', 'Laravel', 'Node.js'],
 		website: 'https://unidash360.com/',
 		appStore: 'https://apps.apple.com/us/app/unidash-360/id6806720093',
@@ -303,7 +303,7 @@ export const skillCategories = [
 	},
 	{
 		title: 'DevOps',
-		skills: ['Git', 'Docker', 'GitHub Actions CI/CD', 'AWS (S3, RDS)']
+		skills: ['Git', 'GitHub Actions CI/CD', 'AWS (S3, RDS)']
 	}
 ];
 

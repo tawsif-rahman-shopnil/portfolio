@@ -18,7 +18,6 @@
 		siFastapi,
 		siMysql,
 		siPostgresql,
-		siDocker,
 		siGithubactions,
 		siGit,
 		siGooglegemini,
@@ -64,7 +63,6 @@
 		siMysql,
 		siPostgresql,
 		siPrisma,
-		siDocker,
 		siGithubactions,
 		siGit
 	];

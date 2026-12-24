@@ -49,7 +49,7 @@ export const experience: ExperienceItem[] = [
 		highlights: [
 			'Contributed to UniDash, a multi-vendor restaurant ordering platform — developed the UniDash 360 website and solely built the rider delivery Flutter app, the real-time order display system for TV screens, the web admin panel, and the Node.js menu-sync microservice.',
 			'Collaborated on the KIOSK self-ordering Flutter app (live at every Station by Chef’s Table outlet, with automatic KOT printing on Sunmi V2s Plus), the customer Flutter app, and the Laravel REST backend.',
-			'Delivered Amar Mahallah — a hyperlocal marketplace connecting neighborhood vendors with local customers via proximity matching.',
+			'Delivered Amar Mahallah — a hyperlocal marketplace connecting neighborhood vendors with local customers via proximity matching, and built its web admin panel.',
 			'Built My Gazi for Gazi Group: Territory Sales Officer tracking, secondary sales reporting, payroll, leave, and attendance modules. Worked on the Petronas Sales Force app for United Lube Oil Ltd., with the same field-sales workflow.',
 			'Worked on ZAB Prottoy and ZAB BOT, view-only investor apps for First Capital Securities and 10 other securities firms.',
 			'Built the Enterprise Bill Tracking System (Laravel + React) from scratch — procurement management tracking POs, GRNs, and SRNs — and the Unimart Customer Portal for invoice-linked customer registration.',
@@ -177,8 +177,8 @@ export const projects: Project[] = [
 		accent: '#10b46a',
 		tagline: 'Hyperlocal Marketplace',
 		description:
-			'Neighborhood vendor discovery with proximity matching; shared API across mobile and web; full cart, auth, and order management flows.',
-		tech: ['Flutter', 'Laravel', 'React'],
+			'Neighborhood vendor discovery with proximity matching; shared API across mobile and web; full cart, auth, and order management flows. Also built the web admin panel for orders, items, vendors, offers, and delivery charges.',
+		tech: ['Flutter', 'Laravel', 'React', 'PHP'],
 		website: 'https://amarmahallah.com/',
 		appStore: 'https://apps.apple.com/ng/app/amar-mahallah/id6737305293',
 		playStore: 'https://play.google.com/store/apps/details?id=com.amar_mahallah.amar_mahallah'

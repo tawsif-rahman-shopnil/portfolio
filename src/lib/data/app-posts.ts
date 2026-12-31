@@ -480,13 +480,16 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 		scene: 'habitup',
 		accent: '#a3c63a',
 		ogImage: 'habitup',
-		seoTitle: 'Habit Tracker, Routine Planner & Focus Timer | HabitUp',
+		updated: '2026-12-31',
+		seoTitle: 'HabitUp Guide: Habit Tracker, Routine Planner & Timer',
 		seoDescription:
-			'Missed a habit? Make the next step smaller. A practical guide to habits on hard days, with HabitUp, a free habit tracker and focus timer.',
-		heading: 'How to keep a habit going when the day falls apart',
+			'The full HabitUp user manual: plan habits and routines, set alarms, use the focus timer, recover from a missed day and build habits with a friend.',
+		heading: 'HabitUp user guide: build habits that survive a bad day',
 		intro:
-			'Habit plans usually fail on busy days, not good ones. Here is a practical way to plan for both, and how HabitUp, the habit tracker I built, helps you take a smaller step instead of giving up.',
+			'This is the complete manual for HabitUp, the free habit tracker I built around one idea: on a hard day, make the step smaller instead of giving up. It covers every feature, with the exact buttons to tap.',
 		keywords: [
+			'HabitUp user guide',
+			'how to use HabitUp',
 			'habit tracker app',
 			'daily routine planner',
 			'focus timer app',
@@ -494,62 +497,104 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 			'how to get back on track with habits',
 			'accountability partner app'
 		],
-		category: 'Habits and focus',
+		category: 'User guide',
 		schemaCategory: 'HealthApplication',
 		os: 'Android, iOS',
 		playStore: play('com.mtrs.habit_ai', 'habitup'),
 		appStore: 'https://apps.apple.com/app/id6852385347',
 		appStoreId: '6852385347',
 		facts: [
+			{ label: 'Guide covers', value: 'Version 2.0.2' },
 			{ label: 'Price', value: 'Free, contains ads' },
 			{ label: 'Works on', value: 'Android and iPhone (iOS 15+)' },
 			{ label: 'Account', value: 'Required' },
+			{ label: 'Internet', value: 'Check-ins also work offline' },
 			{ label: 'App language', value: 'English' }
 		],
 		sections: [
 			{
-				id: 'two-versions',
-				title: 'Give every habit two versions',
-				paragraphs: [
-					'Decide on the full version and a starter step before you need them. If the habit is reading for 25 minutes, the starter step might be one paragraph. On a hard day you already know what to do.'
-				],
+				id: 'first-steps',
+				group: 'Getting started',
+				title: 'Set up HabitUp',
+				paragraphs: ['You need an account, so that your habits stay in sync and you can connect with a mate.'],
 				steps: [
-					'Write down the full activity and how long it takes.',
-					'Pick a starter step you could do when tired.',
-					'Choose a time and a reminder that fit your real day.',
-					'Record which version you did, honestly.'
+					'Install HabitUp and create an account. If you signed up by email, confirm it with the link you receive.',
+					'Choose what you want help with: daily habits, routines, fixed commitments or a bit of everything.',
+					'Choose your support: on your own, with someone you trust, with AI Mate, or both.',
+					'Choose your timezone, so plans and reminders follow your day.',
+					'Try the short practice tour. Nothing in it changes your real activities.'
+				],
+				note: 'This guide describes version 2.0.2. If your screens look different, update the app. A new version can reach Google Play and the App Store on different days.'
+			},
+			{
+				id: 'screens',
+				group: 'Getting started',
+				title: 'Find your way around',
+				paragraphs: ['HabitUp has four tabs.'],
+				list: [
+					'Today: what you planned for the day, and the New activity button.',
+					'Progress: consistency, streaks and history.',
+					'Mate: your chats with AI Mate and the people you connect with.',
+					'Profile: alarms, quiet hours, accessibility, privacy and your account.'
 				],
 				shot: {
 					src: 'habitup-today',
 					alt: 'HabitUp habit tracker showing today’s planned habits and progress',
-					caption: 'Habits, routines and one-time tasks for today.'
+					caption: 'Today: your plan and your progress so far.'
 				}
 			},
 			{
-				id: 'rescue-ladder',
-				title: 'Use the Rescue Ladder when you miss a plan',
-				paragraphs: [
-					'Missing once is normal. What matters is the next choice. HabitUp calls its set of smaller choices the Rescue Ladder:'
+				id: 'create',
+				group: 'Plan your day',
+				title: 'Create your first activity',
+				paragraphs: ['Start with one activity. You can add more once it feels normal.'],
+				steps: [
+					'On Today, tap New activity and write what you will do, such as “Read a few pages”.',
+					'Choose the type and the target minutes.',
+					'Write Your smaller first step: something you could do even when tired, such as “Read one paragraph”.',
+					'Choose how often it repeats and at what time.',
+					'Turn on Ring an alarm if you want one, then tap Save my activity.'
 				],
+				note: 'The smaller first step matters most. On a hard day, the decision is already made.'
+			},
+			{
+				id: 'types',
+				group: 'Plan your day',
+				title: 'Pick the right type and schedule',
+				paragraphs: ['There are four types of activity:'],
 				list: [
-					'Do your starter step.',
-					'Try a 30-second micro step.',
-					'Move the activity to a better time.',
-					'Take a planned rest day.'
+					'Flexible habit: something you want to do often, at a time you prefer.',
+					'Recurring routine: a regular part of your day or week.',
+					'Fixed commitment: something that happens at an exact time.',
+					'One-time task: something you do once.'
 				],
-				shot: {
-					src: 'habitup-rescue',
-					alt: 'Rescue Ladder in the HabitUp app offering smaller steps for a missed habit',
-					caption: 'Smaller choices for a hard day.'
-				}
+				note: 'An activity can repeat every day, on weekdays, on days you choose, every week, every month or every few days. Under Fine-tune your plan you can add a time window, a quantity such as pages or glasses, a cue such as “After breakfast”, and a private reason.'
+			},
+			{
+				id: 'check-in',
+				group: 'Do it, or do less',
+				title: 'Check in with what you really did',
+				paragraphs: ['Tap Check in on an activity and choose the honest answer:'],
+				list: [
+					'Full activity / already done.',
+					'My starter step.',
+					'Some progress.',
+					'Intentional skip.',
+					'Planned rest day.'
+				],
+				note: 'You can check in without internet. It is saved on your phone and syncs when you are connected again.'
 			},
 			{
 				id: 'focus-timer',
+				group: 'Do it, or do less',
 				title: 'Focus on one thing with a timer',
-				paragraphs: [
-					'A countdown gives a task a clear start and end. Start a focus session, pause if you need a break, or add five minutes to keep going.',
-					'When it ends, HabitUp asks what you actually did. The timer never marks a habit complete by itself.'
+				paragraphs: ['A countdown gives a task a clear start and end.'],
+				steps: [
+					'Tap Start on an activity.',
+					'Tap Pause if you need a break, or +5 minutes to keep going.',
+					'When you finish, choose what you did: the full activity, your starter step or some progress.'
 				],
+				note: 'The timer never marks an activity as done by itself.',
 				shot: {
 					src: 'habitup-focus',
 					alt: 'Focus timer in the HabitUp app counting down a 25 minute reading session',
@@ -557,11 +602,39 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 				}
 			},
 			{
-				id: 'progress',
-				title: 'Measure consistency, not perfection',
+				id: 'rescue-ladder',
+				group: 'Do it, or do less',
+				title: 'Use the Rescue Ladder on a hard day',
 				paragraphs: [
-					'A single long streak hides a lot. HabitUp shows consistency, streaks and activity history over 7, 30 or 90 days, and records full activities and smaller efforts separately.'
+					'Missing once is normal. What matters is the next choice. Tap Help me start on an activity to see your options:'
 				],
+				list: [
+					'Try the original plan.',
+					'Do your starter step for two minutes.',
+					'Do just 30 seconds.',
+					'Find a better time. The original time stays in your history.',
+					'Choose a skip or rest day.',
+					'Rethink the plan, if it keeps failing.'
+				],
+				shot: {
+					src: 'habitup-rescue',
+					alt: 'Rescue Ladder in the HabitUp app offering smaller steps for a missed habit',
+					caption: 'The Rescue Ladder: smaller choices for a hard day.'
+				}
+			},
+			{
+				id: 'progress',
+				group: 'See your progress',
+				title: 'Read your consistency and streaks',
+				paragraphs: ['Open Progress and choose 7, 30 or 90 days, for all activities or just one.'],
+				list: [
+					'Consistency: a full activity counts as 1 and a starter step as a half. Planned rest days are left out.',
+					'Current streak: full activities in a row.',
+					'Starter saves: the times you did the small step instead of nothing.',
+					'Recovery wins: the times you came back after a miss.',
+					'Comeback speed: how many chances passed before you returned. Lower is better.'
+				],
+				note: 'Watch consistency more than the streak. One missed day resets a streak, but it hardly moves a 30-day average.',
 				shot: {
 					src: 'habitup-progress',
 					alt: 'HabitUp progress screen with 30 day habit consistency',
@@ -569,18 +642,125 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 				}
 			},
 			{
-				id: 'together',
-				title: 'Get reminders, and a little support',
-				paragraphs: [
-					'Set alarms with your own ringtone or music, snooze for 15 minutes when needed and use quiet hours for rest. Alarm delivery depends on your phone’s settings and permissions.',
-					'If you work better with someone, connect with an accountability mate using a short invitation code and choose which updates to share.',
-					'From version 2.0.2, each mate has a chat where you can cheer each other on or focus together. An optional AI Mate can also suggest a small next step. It runs on supported phones after a one-time download, so that chat is not sent to an AI service.'
+				id: 'alarms',
+				group: 'Alarms and reminders',
+				title: 'Set an alarm that works',
+				paragraphs: ['An alarm can start your activity, wait 15 minutes or be dismissed.'],
+				steps: [
+					'Open Profile, then Reminders & updates, and turn on Activity alarms.',
+					'Open Alarm sound & setup and tap Set up alarms to give permission.',
+					'On Android, choose a ringtone from your phone or your own music, up to 30 MB.',
+					'Tap Test alarm to check it.'
 				],
+				list: [
+					'On Android, an alarm rings for up to two minutes.',
+					'On iPhone with iOS 26 or later, it rings as a system alarm if you allow it, even in silent mode. On older versions it is a normal notification.',
+					'On iPhone, HabitUp uses the standard sound.'
+				],
+				shot: {
+					src: 'habitup-alarm',
+					alt: 'HabitUp alarm screen with start, snooze for 15 minutes and dismiss buttons',
+					caption: 'Start, snooze or dismiss.'
+				}
+			},
+			{
+				id: 'quiet-hours',
+				group: 'Alarms and reminders',
+				title: 'Protect your rest with quiet hours',
+				paragraphs: [
+					'In Profile, under Reminders & updates, set when quiet hours start and end. Alarms stay silent during that time.',
+					'If something must ring anyway, edit that activity and turn on Allow this reminder during quiet hours.'
+				],
+				note: 'If you snooze an alarm just before quiet hours, it can still ring, because you asked for it.'
+			},
+			{
+				id: 'mate',
+				group: 'Do it together',
+				title: 'Connect with a mate',
+				paragraphs: ['A mate is a friend who helps you keep going. There is no public feed.'],
+				steps: [
+					'Open Mate and tap Add a mate.',
+					'Tap Send invitation and share it in any messaging app. It holds a link and a short code.',
+					'Your friend installs HabitUp, opens Mate and enters the code.',
+					'They accept, and you can chat.'
+				],
+				note: 'An invitation works once and expires after seven days. You can connect with several mates.',
 				shot: {
 					src: 'habitup-mate',
 					alt: 'Chat with an accountability mate in the HabitUp habit tracker',
-					caption: 'A chat with an accountability mate.'
+					caption: 'Cheer each other on, or focus together.'
 				}
+			},
+			{
+				id: 'sharing',
+				group: 'Do it together',
+				title: 'Choose what your mate can see',
+				paragraphs: [
+					'Connecting does not share your activities. In the chat, tap Share an activity and choose what this mate sees: today’s status, the schedule, a weekly summary or a note.',
+					'You can also let HabitUp ask your mate to check on you when you have not checked in.'
+				],
+				list: [
+					'Focus together: invite your mate to a focus session.',
+					'Revoke sharing: your mate stops seeing the activity at once.',
+					'Unpair, Block or Report a concern: open the chat options.'
+				],
+				note: 'Your private notes and your reason for an activity are never shared.'
+			},
+			{
+				id: 'ai-mate',
+				group: 'Do it together',
+				title: 'Ask AI Mate for a small next step',
+				paragraphs: [
+					'AI Mate can help you start, review your week or suggest an easier plan. Open Mate, then AI Mate, choose an activity and tap Enable AI Mate.',
+					'Without a download, suggestions come from your saved plan. To type your own questions, download the AI model under Profile, On-device AI.'
+				],
+				list: [
+					'The download is 2.6 GB and happens once. Wi-Fi is best.',
+					'It needs a phone with about 8 GB of memory, on Android 11 or iOS 15 and later.',
+					'It runs on your phone, also without internet. Your activities are not sent to an AI service.',
+					'It never changes a plan until you tap Confirm change.'
+				],
+				shot: {
+					src: 'habitup-ai',
+					alt: 'AI Mate in HabitUp suggesting a small first step for reading',
+					caption: 'AI Mate, running on the phone.'
+				}
+			},
+			{
+				id: 'comfort',
+				group: 'Settings and privacy',
+				title: 'Make the app comfortable',
+				paragraphs: ['Open Profile to change how HabitUp looks and feels.'],
+				list: [
+					'Larger text, Reduce motion and Haptic feedback are under Comfort & accessibility.',
+					'Island around the camera shows your next habit and focus timer while you use other apps. It appears only on some Android phones.',
+					'AI communication style can be gentle, direct, playful or your own.',
+					'Replay tutorial shows the practice tour again.'
+				]
+			},
+			{
+				id: 'privacy',
+				group: 'Settings and privacy',
+				title: 'Know where your data is',
+				paragraphs: [
+					'Your activities are saved on your phone and synced to your HabitUp account, so they are there when you change phones. A mate sees only what you choose to share.',
+					'To remove everything, open Profile and tap Delete my account. This permanently deletes your activities and history.'
+				],
+				note: 'HabitUp shows ads. Where it applies, you can review your choices under Ad privacy choices.'
+			},
+			{
+				id: 'problems',
+				group: 'Help',
+				title: 'Fix common problems',
+				paragraphs: ['Try these first.'],
+				list: [
+					'An alarm did not ring: open Alarm sound & setup, tap Set up alarms, then Test alarm. Check the alarm volume and quiet hours too.',
+					'An activity shows an older version: open Profile, then Pending changes, and tap Retry sync.',
+					'An activity changed on two phones: in Pending changes, choose Keep my change or Use server version.',
+					'An invitation code does not work: it may have expired or been used. Ask for a new one.',
+					'The AI model cannot be downloaded: your phone may not have enough memory or free storage. Everything else still works.',
+					'You forgot your password: tap Forgot password? on the sign-in page and open the link on the same phone.'
+				]
 			}
 		],
 		faq: [
@@ -589,18 +769,29 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 				a: 'Make the next step smaller. Do a starter step or a 30-second version, move it to a better time, or take a planned rest day, then continue with your normal plan.'
 			},
 			{
-				q: 'Does HabitUp have a focus timer?',
-				a: 'Yes. Each focus session has a countdown timer that you can pause or extend.'
-			},
-			{
-				q: 'Can I build habits with a friend?',
-				a: 'Yes. Connect with an accountability mate using an invitation code and choose what to share.'
-			},
-			{
 				q: 'Is HabitUp free?',
 				a: 'Yes. It is free and contains ads. An account is required.'
 			},
-			{ q: 'Is HabitUp available on iPhone?', a: 'Yes. HabitUp is made for iPhone and Android. Use the App Store or Google Play button on this page.' }
+			{
+				q: 'Does HabitUp have a focus timer?',
+				a: 'Yes. Each focus session has a countdown that you can pause or extend by five minutes.'
+			},
+			{
+				q: 'Does a starter step keep my streak?',
+				a: 'No. The streak counts full activities only. A starter step counts as a half in your consistency, and it is also shown as a starter save.'
+			},
+			{
+				q: 'Can I build habits with a friend?',
+				a: 'Yes. Connect with an invitation code, chat, focus together and choose what each mate can see.'
+			},
+			{
+				q: 'Does HabitUp work offline?',
+				a: 'Yes, for planning, check-ins and the focus timer. You need internet to sign in, sync, chat with a mate and download the AI model.'
+			},
+			{
+				q: 'Is HabitUp available on iPhone?',
+				a: 'Yes. HabitUp is made for iPhone and Android. Use the App Store or Google Play button on this page.'
+			}
 		]
 	},
 
@@ -610,53 +801,73 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 		scene: 'decode',
 		accent: '#8b7bff',
 		ogImage: 'decode',
-		seoTitle: 'What Does This Text Mean? Offline AI App | Decode',
+		updated: '2026-12-31',
+		seoTitle: 'What Does This Text Mean? Decode App User Guide',
 		seoDescription:
-			'Not sure what a text means? Separate facts from guesses, check your tone before sending, and analyze chat screenshots with offline AI on your phone.',
-		heading: 'What does this text mean? How to read a message without guessing',
+			'Not sure what a text means? The full Decode manual: read chat screenshots, separate facts from guesses and check your tone, with AI on your phone.',
+		heading: 'What does this text mean? The complete Decode user guide',
 		intro:
-			'A short reply can mean ten things. Here is a simple method for reading a confusing message, and how Decode, the app I built, helps you apply it with AI that runs on your phone.',
+			'A short reply can mean ten things. Decode, the app I built, helps you separate what was said from what you assume, with AI that runs on your phone. This manual covers every tool, with the exact buttons to tap.',
 		keywords: [
 			'what does this text mean',
+			'Decode app user guide',
 			'text message analyzer',
 			'tone checker app',
 			'chat screenshot analyzer',
 			'how to stop overthinking texts',
 			'offline AI app'
 		],
-		category: 'Communication',
+		category: 'User guide',
 		schemaCategory: 'UtilitiesApplication',
 		os: 'Android, iOS',
 		playStore: play('com.mtrs.decode', 'decode'),
 		appStore: 'https://apps.apple.com/app/id6852392381',
 		appStoreId: '6852392381',
 		facts: [
-			{ label: 'Price', value: 'Free, with in-app purchases' },
-			{ label: 'Works on', value: 'Android and iPhone' },
-			{ label: 'Account', value: 'Not needed for core tools' },
-			{ label: 'AI model', value: 'Runs on the phone, about 4.3 GB' }
+			{ label: 'Guide covers', value: 'Version 1.0.2' },
+			{ label: 'Price', value: 'Free, with optional Pro on Android' },
+			{ label: 'Works on', value: 'Android 8+ and iPhone (iOS 15.5+)' },
+			{ label: 'Account', value: 'Not needed' },
+			{ label: 'AI model', value: 'Runs on the phone, about 4.3 GB' },
+			{ label: 'Languages', value: 'English, Bangla and Banglish' }
 		],
 		sections: [
 			{
-				id: 'facts-and-guesses',
-				title: 'Separate what was said from what you assume',
+				id: 'first-steps',
+				group: 'Getting started',
+				title: 'Set up Decode once',
 				paragraphs: [
-					'Take a reply like “ok, fine.” What you know is that two words arrived. That the person is annoyed is a guess. It may be right, but it is still a guess.'
+					'You do not need an account. The AI, Google’s Gemma 4, is a separate download, because it runs on your phone and not on a server.'
 				],
 				steps: [
-					'Write down exactly what was said or done.',
-					'List what you are assuming about it.',
-					'Note what you do not know yet.',
-					'Decide whether a simple question would settle it.'
+					'Install Decode and take the short tour, or skip it.',
+					'Open Settings, then On-device model.',
+					'Connect to Wi-Fi and tap Download Gemma 4. You can keep using the app meanwhile.',
+					'When it says Ready, Decode works offline, even in airplane mode.'
 				],
-				note: 'Decode calls this a Reality Check. The guided version works without downloading the AI model.'
+				note: 'No room for the download? The guided Reality Check works without it. This guide describes version 1.0.2, so update the app if your screens look different.'
 			},
 			{
-				id: 'screenshot',
-				title: 'Analyze a chat screenshot',
-				paragraphs: [
-					'Choose a screenshot, crop it to the part that matters, then review and correct the extracted text. Only then does Decode suggest possible explanations and show what is still unclear.',
-					'You can also paste a message or describe a situation. Adding context, such as whether it is about work or family, helps you compare explanations.'
+				id: 'phone',
+				group: 'Getting started',
+				title: 'Check if your phone can run the AI',
+				paragraphs: ['Decode checks this for you and turns the download off if your phone cannot run it.'],
+				list: [
+					'Storage: about 4.3 GB free. Some slower phones skip the screenshot part and need about 3.4 GB.',
+					'Memory: more than 6 GB, so usually a phone sold with 8 GB.',
+					'Speed: on a slower phone, one result can take a minute or two.'
+				]
+			},
+			{
+				id: 'screens',
+				group: 'Getting started',
+				title: 'Find your way around',
+				paragraphs: ['Decode has four tabs.'],
+				list: [
+					'Decode: all the tools, starting with a screenshot.',
+					'History: the results you chose to save.',
+					'Insights: summaries and timelines from entries you select.',
+					'Settings: the AI model, privacy, app lock and your data.'
 				],
 				shot: {
 					src: 'decode-home',
@@ -665,24 +876,50 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 				}
 			},
 			{
-				id: 'tone',
-				title: 'Check your tone before you send',
+				id: 'screenshot',
+				group: 'Understand a message',
+				title: 'Analyze a chat screenshot',
+				paragraphs: ['Decode never reads your screen by itself. You choose the picture.'],
+				steps: [
+					'Tap Choose screenshot and pick a picture of the chat.',
+					'Crop it to the part that matters.',
+					'Check the text. Correct wrong words, and tap a label to switch the speaker.',
+					'Tick the box to confirm that you reviewed the text.',
+					'Tap Decode screenshot.'
+				],
+				note: 'Take your time with step 3. If the app has the wrong speaker, the whole result can be wrong.'
+			},
+			{
+				id: 'text',
+				group: 'Understand a message',
+				title: 'Paste a message or describe what happened',
 				paragraphs: [
-					'The same problem works in reverse: your message can be misread too. Paste a draft to see how its wording might come across in an everyday or work conversation, then edit it yourself.'
+					'Tap Decode text to paste a message, or Situation to describe an event in your own words. A few sentences are enough.'
+				],
+				list: [
+					'Add a little context is optional. Say what happened before, or what you worry it means.',
+					'Who is this about? Choose relationship, work, friends, family or other.',
+					'Decode may ask one or two short questions first. You can skip them.',
+					'You can also share text or a picture from another app straight to Decode.'
 				],
 				shot: {
-					src: 'decode-draft',
-					alt: 'Checking the tone of a draft message in the Decode app',
-					caption: 'Checking a draft before sending.'
+					src: 'decode-situation',
+					alt: 'Describing a situation in the Decode app before analysis',
+					caption: 'Describe the moment in your own words.'
 				}
 			},
 			{
-				id: 'offline-ai',
-				title: 'Why the AI runs on your phone',
-				paragraphs: [
-					'Private messages should not need to go to an AI server. Decode’s analysis runs offline on supported devices, using a model of about 4.3 GB that you download once.',
-					'Results you save are kept in encrypted history on your device. You can export or delete that history.'
+				id: 'result',
+				group: 'Understand a message',
+				title: 'Read the result',
+				paragraphs: ['Every result keeps facts and guesses apart:'],
+				list: [
+					'What you described: only what was said or done.',
+					'Possible explanations: each one says why it fits and where its limit is.',
+					'Assumptions and unknowns: what nobody can know from the text.',
+					'Relevant pattern: shown only when your text supports one.'
 				],
+				note: 'The explanations are not ranked and none is confirmed. If two of them fit equally well, that is your answer: ask the person.',
 				shot: {
 					src: 'decode-result',
 					alt: 'Decode result separating what was said from possible explanations',
@@ -690,10 +927,128 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 				}
 			},
 			{
-				id: 'limits',
-				title: 'What an app cannot tell you',
+				id: 'facts-and-guesses',
+				group: 'Think it through',
+				title: 'Use Reality Check to sort facts from guesses',
 				paragraphs: [
-					'No app can read minds, and Decode does not claim to. It offers possible explanations, not certainty. When the answer matters, asking the person is still the best tool.'
+					'Take a reply like “ok, fine.” What you know is that two words arrived. That the person is annoyed is a guess. Reality Check helps you write that down. The guided version uses no AI and needs no download.'
+				],
+				steps: [
+					'Tap Facts vs assumptions.',
+					'Write what you saw, heard or read.',
+					'Write what you are assuming, and what you still do not know.',
+					'Add another possibility if you can think of one.',
+					'Tap View my Reality Check.'
+				],
+				shot: {
+					src: 'decode-reality',
+					alt: 'Reality Check in the Decode app listing what was observed, assumed and unknown',
+					caption: 'Observed, assumed and unknown, side by side.'
+				}
+			},
+			{
+				id: 'perspectives',
+				group: 'Think it through',
+				title: 'Look at it from more than one side',
+				paragraphs: [
+					'Tap Multiple Perspectives when you keep returning to one explanation. It shows neutral, harmless and worrying readings, each with the words that support it.',
+					'If your text gives no reason for a worrying reading, Decode leaves it out.'
+				]
+			},
+			{
+				id: 'tone',
+				group: 'Think it through',
+				title: 'Check your tone before you send',
+				paragraphs: ['Your own message can be misread too.'],
+				steps: [
+					'Tap Check a draft and paste what you want to send.',
+					'Choose who it is about, and add context if it helps.',
+					'Tap Check my tone.',
+					'See which words shape the tone, then edit the message yourself.'
+				],
+				note: 'Decode does not rewrite your message or tell you whether to send it.',
+				shot: {
+					src: 'decode-draft',
+					alt: 'Checking the tone of a draft message in the Decode app',
+					caption: 'Checking a draft before sending.'
+				}
+			},
+			{
+				id: 'history',
+				group: 'Save and look back',
+				title: 'Save only what you want to keep',
+				paragraphs: [
+					'Nothing is kept unless you tap Save. Saved results are encrypted on your phone. Open History to search, filter by date or type, rename and delete them.',
+					'If you learn more later, open the result and tap Add context. The original stays, and the new version is saved next to it.'
+				]
+			},
+			{
+				id: 'insights',
+				group: 'Save and look back',
+				title: 'Follow a situation over time',
+				paragraphs: ['Open Insights to look at entries that belong together.'],
+				list: [
+					'Situation timelines: link entries about the same situation and see what changed.',
+					'Summaries: choose at least three saved entries and see counts from their text.'
+				],
+				note: 'These are counts, not a verdict about a person or a relationship.'
+			},
+			{
+				id: 'sharing',
+				group: 'Save and look back',
+				title: 'Share a result without sharing the chat',
+				paragraphs: [
+					'Tap Share on a result. The card holds one general insight, with no names, message text or screenshot. You see a preview before anything is sent.'
+				],
+				note: 'Copy works differently: it copies the full result, which may contain private details. The app warns you first.'
+			},
+			{
+				id: 'privacy',
+				group: 'Privacy and data',
+				title: 'What stays on your phone',
+				paragraphs: [
+					'Your text, screenshots and results are processed on your phone. They are not sent to an AI company, and Decode has no ads.'
+				],
+				list: [
+					'App lock: open Settings and use your fingerprint, face or passcode.',
+					'Export history: saves a file with your entries. That file is not protected by the app.',
+					'Delete all history: removes your saved entries from the phone.',
+					'Feedback and reports are sent only after you see exactly what they contain.',
+					'Account & sync is optional and off by default. It encrypts the entries you choose before upload.'
+				],
+				note: 'If you use sync, keep your recovery key safe. Nobody can recover it for you.'
+			},
+			{
+				id: 'pro',
+				group: 'Privacy and data',
+				title: 'Free and Pro',
+				paragraphs: [
+					'On Android you get 10 free decodes a day, with every tool included. Decode Pro removes the limit. You can pay once or monthly, and Google Play shows the current price.',
+					'On iPhone there is no Pro and no daily limit.'
+				],
+				note: 'The guided Reality Check does not use up your free decodes. If you change phones, tap Restore purchases.'
+			},
+			{
+				id: 'limits',
+				group: 'Help',
+				title: 'What Decode cannot tell you',
+				paragraphs: [
+					'No app can read minds, and Decode does not claim to. AI can also be wrong. Use the result as a list of possibilities, and ask the person when the answer matters.',
+					'If you may be in danger, do not wait for an analysis. Contact your local emergency service or someone you trust nearby.'
+				]
+			},
+			{
+				id: 'problems',
+				group: 'Help',
+				title: 'Fix common problems',
+				paragraphs: ['Your draft stays in place when an analysis fails, so you can try again.'],
+				list: [
+					'The download stopped: open Settings, On-device model, and tap Resume download.',
+					'The download does not start: connect to Wi-Fi or turn off Download on Wi-Fi only, and check your free storage.',
+					'The app says the model is damaged: remove it in Settings and download it again.',
+					'The screenshot was not read well: crop closer, or type the text yourself.',
+					'The text is too long: shorten it and keep the part that worries you.',
+					'It takes too long: use a shorter text, or the guided Reality Check.'
 				]
 			}
 		],
@@ -704,14 +1059,29 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 			},
 			{
 				q: 'Does Decode work offline?',
-				a: 'Yes. AI analysis runs offline on supported devices after a one-time model download of about 4.3 GB.'
+				a: 'Yes. After you download the AI model once, about 4.3 GB, the analysis runs on your phone without internet.'
 			},
 			{
 				q: 'Can I use Decode without the download?',
-				a: 'Yes. The guided Reality Check works without the model.'
+				a: 'Yes. The guided Reality Check works without the AI model.'
 			},
-			{ q: 'Do I need an account?', a: 'No. The core tools work without an account.' },
-			{ q: 'Is Decode available on iPhone?', a: 'Yes. Decode is made for iPhone and Android. Use the App Store or Google Play button on this page.' }
+			{
+				q: 'Is Decode free?',
+				a: 'Yes. On Android you get 10 free decodes a day, and Pro removes that limit. On iPhone there is no limit.'
+			},
+			{
+				q: 'Can Decode read my chats by itself?',
+				a: 'No. It has no access to your chat apps. It only reads the text or screenshot you choose.'
+			},
+			{
+				q: 'Does Decode understand Bangla?',
+				a: 'It is made to analyze English, Bangla and Banglish, and it can read English and Bangla screenshots. Check the text before you start, because any reader makes mistakes.'
+			},
+			{ q: 'Do I need an account?', a: 'No. An account is only for the optional encrypted sync.' },
+			{
+				q: 'Is Decode available on iPhone?',
+				a: 'Yes. Decode is made for iPhone and Android. Use the App Store or Google Play button on this page.'
+			}
 		]
 	}
 };

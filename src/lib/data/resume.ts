@@ -53,7 +53,7 @@ export const experience: ExperienceItem[] = [
 			'Built My Gazi for Gazi Group: Territory Sales Officer tracking, secondary sales reporting, payroll, leave, and attendance modules. Worked on the Petronas Sales Force app for United Lube Oil Ltd., with the same field-sales workflow.',
 			'Solely developed the ZAB Prottoy and ZAB BOT apps, view-only investor apps for First Capital Securities and 10 other securities firms.',
 			'Built the Enterprise Bill Tracking System (Laravel + React) from scratch — procurement management tracking POs, GRNs, and SRNs — and the Unimart Customer Portal for invoice-linked customer registration.',
-			'Fully developed eJOTNO end-to-end — a healthcare platform connecting users with verified doctors and caregivers.',
+			'Solely developed eJOTNO end-to-end — a healthcare platform connecting users with verified doctors and caregivers.',
 			'Improved backend query performance via MySQL indexing; supported CI/CD pipelines and AWS RDS configuration.'
 		],
 		tech: ['Flutter', 'React', 'Laravel', 'Node.js', 'MySQL', 'AWS']
@@ -213,7 +213,7 @@ export const projects: Project[] = [
 		accent: '#3b82f6',
 		tagline: 'Healthcare Platform',
 		description:
-			'Fully developed end-to-end: cross-platform Flutter app connecting users with verified doctors and caregivers; role-based secure workflows for patients, doctors, and admins.',
+			'Solely developed end-to-end: cross-platform Flutter app connecting users with verified doctors and caregivers; role-based secure workflows for patients, doctors, and admins.',
 		tech: ['Flutter', 'Laravel', 'React'],
 		website: 'https://ejotno.com/',
 		appStore: 'https://apps.apple.com/us/app/ejotno/id6741751239',

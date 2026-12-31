@@ -2,6 +2,8 @@ import { profile } from './resume';
 
 export interface PostSection {
 	id: string;
+	/** Chapter name in the contents list. Repeat it on every section of the chapter. */
+	group?: string;
 	title: string;
 	paragraphs: string[];
 	/** Numbered steps */
@@ -18,6 +20,8 @@ export interface AppPost {
 	scene: string;
 	accent: string;
 	ogImage: string;
+	/** Last rewrite, YYYY-MM-DD. POST_DATE when left out. */
+	updated?: string;
 	/** <title>, under 60 characters */
 	seoTitle: string;
 	/** Meta description, under 160 characters */
@@ -50,103 +54,388 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 		scene: 'pocket-hishab',
 		accent: '#22c55e',
 		ogImage: 'pocket-hishab',
-		seoTitle: 'Expense Tracker App in Taka (BDT) | Pocket Hishab',
+		updated: '2026-12-31',
+		seoTitle: 'Pocket Hishab Guide: Expense Tracker in Taka (BDT)',
 		seoDescription:
-			'Keep a daily hishab of income and expenses in taka. Type a sentence or add bKash and bank SMS, set budgets and see where money goes. Free.',
-		heading: 'How to keep a daily hishab: track income and expenses in taka',
+			'The full Pocket Hishab user manual: track expenses in taka, read bKash and bank SMS, set budgets, follow loans, DPS and FDR, and back up your records.',
+		heading: 'Pocket Hishab user guide: track every taka, step by step',
 		intro:
-			'A daily hishab only works if it takes seconds to update. Here is a simple routine for tracking income and expenses in taka, and how Pocket Hishab, the free expense tracker I built, handles the slow parts.',
+			'This is the complete manual for Pocket Hishab, the free expense tracker I built for Bangladesh. It covers every feature, from your first wallet to backups, with the exact buttons to tap. Read it in order, or jump to the part you need.',
 		keywords: [
+			'Pocket Hishab user guide',
+			'how to use Pocket Hishab',
 			'expense tracker Bangladesh',
 			'expense tracker in taka',
 			'daily hishab app',
 			'bKash expense tracker',
-			'income and expense tracker BDT',
+			'DPS and FDR tracker',
 			'money manager Bangladesh'
 		],
-		category: 'Personal finance',
+		category: 'User guide',
 		schemaCategory: 'FinanceApplication',
 		os: 'Android, iOS',
 		playStore: play('com.mtrs.pocket_hishab', 'pocket-hishab'),
 		appStore: PH_APP_STORE,
 		appStoreId: '6759366572',
 		facts: [
+			{ label: 'Guide covers', value: 'Version 2.0.8' },
 			{ label: 'Price', value: 'Free, with an optional Pro plan' },
 			{ label: 'Works on', value: 'Android and iPhone (iOS 15+)' },
-			{ label: 'Account', value: 'Not needed (version 2.0.8 and later)' },
+			{ label: 'Account', value: 'Not needed' },
+			{ label: 'Internet', value: 'Not needed for daily use' },
 			{ label: 'Currency', value: 'Bangladeshi taka (BDT)' }
 		],
 		sections: [
 			{
-				id: 'daily-routine',
-				title: 'Start with a two-minute routine',
+				id: 'first-steps',
+				group: 'Getting started',
+				title: 'Set up the app in four steps',
 				paragraphs: [
-					'Most people stop tracking money because they try to rebuild a whole month from memory. Recording each expense when it happens is easier and more accurate.',
-					'In Pocket Hishab you can type “lunch 180, rickshaw 60, groceries 850” and get three separate entries, each with a category. You check them before anything is saved.'
+					'Install Pocket Hishab and open it. There is no sign-up: your records are kept on your phone, in an encrypted database.',
+					'Do these four things first. The rest of the app works better once they are done.'
 				],
 				steps: [
-					'Enter your opening balance: cash in hand, bank and mobile wallet.',
-					'Add each expense right after you pay, with a category such as food, transport or bills.',
-					'Add income on the day it arrives.',
-					'Check the total once a week and change one thing.'
+					'Open Profile, then Wallets, and add the places where you keep money: a bank, bKash, Nagad or cash.',
+					'Write the balance you have now as Opening balance. It is not counted as income.',
+					'Tap the round + button at the bottom to write down what you spend.',
+					'Open Profile, then Backup, so that a lost phone does not mean lost records.'
+				],
+				note: 'This guide describes version 2.0.8. If your screens look different, update the app. A new version can reach Google Play and the App Store on different days.'
+			},
+			{
+				id: 'screens',
+				group: 'Getting started',
+				title: 'Find your way around',
+				paragraphs: ['The app has four tabs and one round + button.'],
+				list: [
+					'Home: your current balance, income, expenses, a spending chart and recent entries.',
+					'Activity: every entry, with filters for dates and wallets.',
+					'Stats: spending by week, month or year.',
+					'Profile: wallets, budgets, Money Check, message import, backup and settings.',
+					'The + button: Write, Speak, Form, Loans, Savings and Repeat. On iPhone it also has Paste SMS.'
 				],
 				shot: {
-					src: 'pocket-hishab-review',
-					alt: 'Pocket Hishab showing separate expense entries in taka read from one typed sentence',
-					caption: 'One sentence, separate entries, ready to check.'
+					src: 'pocket-hishab-home',
+					alt: 'Pocket Hishab home screen with balance, income, expenses and a spending chart in taka',
+					caption: 'Home: balance, income and expenses at a glance.'
 				}
 			},
 			{
-				id: 'sms',
-				title: 'Add bKash, Nagad and bank transactions from SMS',
+				id: 'wallets',
+				group: 'Getting started',
+				title: 'Add your wallets',
 				paragraphs: [
-					'Mobile wallets and banks already text you about most transactions. On Android, and only with your permission, Pocket Hishab can turn those messages from bKash, Nagad, Rocket and many banks into income and expense entries. Anything unclear waits for you to review it.',
-					'On iPhone, apps cannot read your messages. You can paste a transaction SMS instead, or set up an Apple Shortcuts automation.'
+					'A wallet is one place where you keep money. Keeping them separate is what makes your balance correct. A Cash wallet is already there.'
 				],
-				note: 'From version 2.0.8, transaction messages are read on your phone and are not sent to a server. Older versions used an online AI service for this, so update the app first. SMS access is optional: you can always add entries by hand.'
-			},
-			{
-				id: 'where-money-goes',
-				title: 'See where your money goes',
-				paragraphs: [
-					'Once a few weeks are recorded, patterns are easier to see than in a notebook. The app adds up your income, expenses and balance, then shows spending by week, month or year.',
-					'Look at the two largest categories first. A small cut there saves more than tracking every cup of tea.'
-				],
-				shot: {
-					src: 'pocket-hishab-stats',
-					alt: 'Monthly spending trend chart in the Pocket Hishab expense tracker',
-					caption: 'Spending trend for the month.'
-				}
-			},
-			{
-				id: 'budget',
-				title: 'Set a budget, and keep savings and loans in view',
-				paragraphs: [
-					'A budget is a limit you pick before you spend. Start with one category, keep it realistic and adjust it next month.'
+				steps: [
+					'Open Profile, then Wallets, and tap +.',
+					'Choose a type: Bank, MFS (bKash, Nagad, Rocket), Card, Cash or Other.',
+					'Give it a name and write the balance you have now as Opening balance.',
+					'Tap a wallet to see its balance and history.'
 				],
 				list: [
-					'Keep cash, bank and mobile wallets separate, so a transfer is not counted as spending.',
-					'Get an alert when you come close to a category limit, and another when you pass it.',
-					'Follow DPS, FDR and gold, and note who owes you and whom you owe, with due dates.'
+					'Taking out cash is not spending. The app moves an ATM withdrawal or cash-out into your Cash wallet, and only the fee counts as an expense.',
+					'If a balance looks wrong, open the wallet and tap Recalculate. If your Android wallet shows SMS Sync instead, tap that.'
+				]
+			},
+			{
+				id: 'write',
+				group: 'Add income and expenses',
+				title: 'Type a sentence, get separate entries',
+				paragraphs: [
+					'This is the quickest way to keep a daily hishab. One sentence can hold many payments, in English or Bangla.'
+				],
+				steps: [
+					'Tap the + button, then Write.',
+					'Write what you bought and the amount, such as “lunch 180, rickshaw 60, groceries 850”.',
+					'Add a day if it was not today, such as “yesterday bazar 850”.',
+					'Tap Continue. Check every entry, and tap one to change it.',
+					'Tap Save. Nothing is saved before that.'
+				],
+				note: 'If you correct a category, the app remembers it for next time.',
+				shot: {
+					src: 'pocket-hishab-review',
+					alt: 'Check and Save screen in Pocket Hishab with four entries read from one typed sentence',
+					caption: 'Check and Save: one sentence, four entries.'
+				}
+			},
+			{
+				id: 'speak',
+				group: 'Add income and expenses',
+				title: 'Speak instead of typing',
+				paragraphs: ['You can say your expenses in Bangla, English or a mix of both.'],
+				steps: [
+					'Tap the + button, then Speak.',
+					'The first time, the app asks to download voice entry. This happens once, and then it works without internet.',
+					'Say what you spent, and tap again when you are done.',
+					'Check the words and amounts, then tap Continue.'
+				],
+				note: 'Your voice is read on the phone and is not kept. Speech can be misheard, so always check the amounts.'
+			},
+			{
+				id: 'form',
+				group: 'Add income and expenses',
+				title: 'Use the form for every detail',
+				paragraphs: [
+					'Tap the + button, then Form, when you want to set everything yourself: expense or income, amount, date and time, category, wallet, merchant and notes.',
+					'If no category fits, tap Show more, then Add category, and pick an icon and a colour. Category names are in English, and the app checks the spelling.'
+				]
+			},
+			{
+				id: 'repeat',
+				group: 'Add income and expenses',
+				title: 'Let salary, rent and bills add themselves',
+				paragraphs: ['Use a repeating entry for anything that comes every week, month or year.'],
+				steps: [
+					'Tap the + button, then Repeat, then Add Repeating Entry.',
+					'Write the amount, the category and the start date.',
+					'The app adds it once each time, even if you did not open the app that day.'
+				],
+				note: 'Do not repeat a salary that already comes in by bank message, or it counts twice.'
+			},
+			{
+				id: 'sms-android',
+				group: 'bKash, Nagad and bank SMS',
+				title: 'Read payment messages on Android',
+				paragraphs: [
+					'Your bank and mobile wallet already text you about most payments. With your permission, the app turns messages from bKash, Nagad, Rocket and many banks into entries.'
+				],
+				steps: [
+					'Open Profile, then Read Past Bank Messages, and allow the app to read messages.',
+					'Choose your banks. The last 90 days are added, and nothing is added twice.',
+					'New payments from those banks are then added by themselves.',
+					'If a bank was not found, open its wallet, turn on Auto-log from SMS and pick the sender.'
+				],
+				note: 'Only messages from the banks you choose are kept, and they stay on your phone. This is optional: you can always add entries by hand. Pocket Hishab does not connect to your bank or wallet account.'
+			},
+			{
+				id: 'sms-iphone',
+				group: 'bKash, Nagad and bank SMS',
+				title: 'Import payment messages on iPhone',
+				paragraphs: ['An iPhone does not let any app read your messages by itself, so you pass them on.'],
+				steps: [
+					'Copy a bank message in the Messages app.',
+					'Open Profile, then Paste & Import SMS.',
+					'Check the payment, choose a wallet and tap Import.',
+					'To save steps, open Set up Auto-Import and follow the pictures. It uses Apple’s Shortcuts app to pass new bank messages to Pocket Hishab.'
+				]
+			},
+			{
+				id: 'sms-review',
+				group: 'bKash, Nagad and bank SMS',
+				title: 'Check messages the app is not sure about',
+				paragraphs: [
+					'An unclear message is not guessed. It waits in the SMS inbox and is not counted until you decide.'
+				],
+				steps: [
+					'Tap the “SMS waiting to import” banner at the top of the app. On iPhone you can also open Profile, then Saved SMS inbox.',
+					'Tap Review & import under the message.',
+					'Check the amount, the category and the wallet, then tap Import.',
+					'Tap Remove if it is not a payment, or if you already wrote it down yourself.'
+				]
+			},
+			{
+				id: 'activity',
+				group: 'Understand your money',
+				title: 'Find and correct an entry',
+				paragraphs: ['The Activity tab holds every entry, newest first.'],
+				steps: [
+					'Open Activity and choose All, Income or Expense.',
+					'Tap Filters to pick dates and a wallet.',
+					'Tap an entry, then the pencil to change it or the bin to delete it.'
 				],
 				shot: {
+					src: 'pocket-hishab-activity',
+					alt: 'Activity screen in Pocket Hishab listing expenses by day with categories',
+					caption: 'Activity: every entry, day by day.'
+				}
+			},
+			{
+				id: 'stats',
+				group: 'Understand your money',
+				title: 'See where your money goes',
+				paragraphs: [
+					'Open the Stats tab and choose a week, month or year. You see the total, the trend and the categories that cost the most. Tap the bolt for a few short tips about your own numbers.',
+					'Look at your two largest categories first. A small cut there saves more than counting every cup of tea.'
+				],
+				note: 'Loans and moving money between your own wallets are not counted as spending.',
+				shot: {
+					src: 'pocket-hishab-stats',
+					alt: 'Statistics screen in Pocket Hishab with total expenses and the monthly spending trend',
+					caption: 'Stats: this month’s total and trend.'
+				}
+			},
+			{
+				id: 'money-check',
+				group: 'Understand your money',
+				title: 'Catch fees and missing money with Money Check',
+				paragraphs: [
+					'Open Profile, then Money Check. It shows what bKash, Nagad, Rocket and banks charged you each month.',
+					'Under Missing money, it compares your records with the balances in your bank messages. Tap a difference to see likely reasons and choose what to do.',
+					'When a balance looks odd, the app asks you about it. Answer in your own words, such as “medicine 300, the rest was groceries”, check the preview and save.'
+				],
+				note: 'Money Check never adds anything by itself. It needs bank messages that contain a balance.'
+			},
+			{
+				id: 'budgets',
+				group: 'Plan ahead',
+				title: 'Set a budget and get a warning in time',
+				paragraphs: ['A budget is a monthly limit for one category. Start with one and keep it realistic.'],
+				steps: [
+					'Open Profile, then Budgets, and tap +.',
+					'Choose a category, such as Food, and write the most you want to spend in a month.',
+					'Choose when to be warned. The app suggests 80%.',
+					'Tap Save Budget. The page shows how much is left.'
+				],
+				note: 'You get one alert at the point you chose, and another if you go over the limit.',
+				shot: {
 					src: 'pocket-hishab-budgets',
-					alt: 'Monthly budgets by category in the Pocket Hishab app',
-					caption: 'Monthly budgets by category.'
+					alt: 'Monthly budgets by category in Pocket Hishab showing the amount left',
+					caption: 'Budgets: what is left in each category.'
+				}
+			},
+			{
+				id: 'loans',
+				group: 'Plan ahead',
+				title: 'Remember who owes whom',
+				paragraphs: ['Keep money you lent and borrowed in one place, with due dates.'],
+				steps: [
+					'Tap the + button, then Loans, then Add Loan.',
+					'Choose I lent or I borrowed, and add the person and the amount.',
+					'Set a due date if you want a reminder.',
+					'When money comes back, open the loan and write the payment. A part payment works too.'
+				],
+				note: 'A loan changes your wallet balance, but it is not spending or income.',
+				shot: {
+					src: 'pocket-hishab-loans',
+					alt: 'Loans screen in Pocket Hishab with money lent, money borrowed and due dates',
+					caption: 'Loans: both directions, with due dates.'
+				}
+			},
+			{
+				id: 'savings',
+				group: 'Plan ahead',
+				title: 'Follow your DPS, FDR, gold and emergency fund',
+				paragraphs: [
+					'Money you save leaves your wallet, but it is not spending. The app keeps it separate, so your expenses stay honest.'
+				],
+				steps: [
+					'Tap the + button, then Savings, then Add Savings.',
+					'Choose the kind, give it a name and write the amount. For gold, add the weight in grams.',
+					'For a DPS, choose Add every month for me, or add each instalment yourself.',
+					'When it matures, open it, tap Matured or Closed and write the full amount you received. Only the profit counts as income.'
+				],
+				shot: {
+					src: 'pocket-hishab-savings',
+					alt: 'Savings screen in Pocket Hishab with gold, FDR, an emergency fund and DPS',
+					caption: 'Savings: gold, FDR, emergency fund and DPS.'
+				}
+			},
+			{
+				id: 'reminders',
+				group: 'Plan ahead',
+				title: 'Choose your reminders',
+				paragraphs: ['Open Profile, Preferences, then Reminders, and turn on what helps you.'],
+				list: [
+					'Daily reminder at 9:00 PM.',
+					'Evening cash question: if you took out cash and did not write down where it went, the app asks once. Type or say what you bought, or tap I still have this cash.',
+					'Weekly summary on Saturday at 9:00 AM.'
+				]
+			},
+			{
+				id: 'backup',
+				group: 'Keep your records safe',
+				title: 'Back up, and move to a new phone',
+				paragraphs: [
+					'Your records live on your phone, so a backup is the only way to get them back if it is lost. The backup is locked with a password you choose.'
+				],
+				steps: [
+					'Open Profile, then Backup, and choose a password.',
+					'Connect your Google account and tap Back up now, or tap Save backup file and keep the file somewhere else.',
+					'Choose how often to back up by itself: daily, weekly or monthly.',
+					'On a new phone, install the app and tap Restore a Backup on the first page.'
+				],
+				note: 'Write the password down somewhere safe. Nobody can recover it, not even me. If you do not see Google Drive on your iPhone, use a backup file.'
+			},
+			{
+				id: 'excel',
+				group: 'Keep your records safe',
+				title: 'Export to Excel or CSV, or bring records in',
+				paragraphs: [
+					'Open Profile, then Excel & CSV. The Excel file holds your transactions, loans and savings. The CSV file holds transactions only.',
+					'To import, choose a file with headings such as Date, Type, Amount and Category. You see everything before it is saved, and entries you already have are skipped.'
+				],
+				note: 'These files have no password, so be careful where you share them. To move to a new phone, use a backup instead.'
+			},
+			{
+				id: 'lock',
+				group: 'Keep your records safe',
+				title: 'Lock the app and switch to dark mode',
+				paragraphs: [
+					'Open Profile, Preferences, then App Lock, and turn on Enable App Lock. Set a 4-digit PIN, and use your fingerprint or face if your phone supports it. The app locks again after five minutes in the background.',
+					'In Preferences you can also choose Light, Dark or System.'
+				],
+				shot: {
+					src: 'pocket-hishab-dark',
+					alt: 'Pocket Hishab home screen in dark mode',
+					caption: 'Home in dark mode.'
 				}
 			},
 			{
 				id: 'privacy',
-				title: 'Keep your records private',
+				group: 'Keep your records safe',
+				title: 'What stays on your phone',
 				paragraphs: [
-					'From version 2.0.8, your records are kept in an encrypted database on your phone. The app works offline, and new users do not need an account. You can lock it with a PIN, fingerprint or face unlock.',
-					'Because the records live on your phone, make a backup. You can save one, locked with your own password, to a file or your own Google Drive, and export to Excel or CSV.'
+					'Your entries, balances and bank messages are kept on your phone and are not sent to me or to an AI company. They leave the phone only when you make a backup or save a file.',
+					'The app uses the internet for a few things: Google Drive backup if you connect it, optional downloads, Pro purchases and coupon codes, notifications and app updates.'
+				],
+				note: 'Before version 2.0.8, the app used an online account and an online AI service to read messages. If you have an older version, update it.'
+			},
+			{
+				id: 'pro',
+				group: 'Pro and older accounts',
+				title: 'Ask questions with Money Chat (Pro)',
+				paragraphs: [
+					'Everything above is free. Pro adds Money Chat, where you ask about your own records, and a larger AI model that runs on your phone. Open Profile, then Pocket Hishab Pro, to see the current price.',
+					'Ask something like “How much did I spend on food this month?” or “Who owes me money?”. The answer is calculated on your phone.'
+				],
+				list: [
+					'On Android, Pro is a monthly subscription that you can cancel in Google Play.',
+					'On iPhone, Pro is not sold. It opens with a coupon code.',
+					'The AI model is optional: a 2.6 GB download for phones with 8 GB of memory (on Android, version 11 or later). Money Chat works without it, with simpler answers.',
+					'If Pro ends, your records and backups stay.'
 				],
 				shot: {
-					src: 'pocket-hishab-home',
-					alt: 'Pocket Hishab home screen with balance, income and expenses in taka',
-					caption: 'Balance, income and expenses at a glance.'
+					src: 'pocket-hishab-chat',
+					alt: 'Money Chat in Pocket Hishab answering a question about food spending this month',
+					caption: 'Money Chat, part of Pro.'
 				}
+			},
+			{
+				id: 'older-version',
+				group: 'Pro and older accounts',
+				title: 'If you used the older version',
+				paragraphs: ['New users can skip this. If you had an online account, you can bring your records to your phone.'],
+				steps: [
+					'Open Profile, then Older Online Records, and sign in.',
+					'Your records are copied to this phone and checked.',
+					'Make a backup.',
+					'To remove the online copy, open Profile, Account, then Delete Online Records.'
+				]
+			},
+			{
+				id: 'problems',
+				group: 'Help',
+				title: 'Fix common problems',
+				paragraphs: ['Most problems have a quick fix. The app also has short steps under Profile, How to Use the App.'],
+				list: [
+					'A balance is wrong: open the wallet and tap Recalculate, or SMS Sync on Android. Then open Money Check and look for a missing fee or payment.',
+					'A payment was counted twice: you probably typed it and also imported its message. Delete one of them in Activity.',
+					'Bank messages are not added on Android: check that the app may read SMS in your phone settings, then open the wallet and check that Auto-log from SMS is on with the right sender.',
+					'A message was read incorrectly: open the entry in Activity and tap the pencil.',
+					'No reminders arrive: allow notifications for Pocket Hishab in your phone settings.',
+					'A download stopped: tap it again and it continues where it was.'
+				]
 			}
 		],
 		faq: [
@@ -155,12 +444,24 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 				a: 'Hishab is the Bangla word for accounts or calculation. A daily hishab is a record of what you earn and spend.'
 			},
 			{
-				q: 'What is a simple way to track expenses in Bangladesh?',
-				a: 'Record each expense in taka when you pay, give it a category, and review the totals once a week. A notebook, a spreadsheet or an app such as Pocket Hishab can all work.'
+				q: 'Is Pocket Hishab free?',
+				a: 'Yes. Tracking, message import, budgets, loans, savings and backups are free. Pro is optional and adds Money Chat and a larger AI model on your phone.'
 			},
 			{
 				q: 'Does Pocket Hishab work with bKash and Nagad?',
-				a: 'It can read transaction SMS from bKash, Nagad, Rocket and many banks on Android if you allow it. It does not connect to your wallet account and is not affiliated with these companies.'
+				a: 'It can read transaction SMS from bKash, Nagad, Rocket and many banks on Android if you allow it. On iPhone you paste the message or use a shortcut. It does not connect to your wallet account and is not affiliated with these companies.'
+			},
+			{
+				q: 'Does it work without internet?',
+				a: 'Yes. You can add entries, read messages and see your statistics offline. You need internet for Google Drive backup, optional downloads, buying Pro and updates.'
+			},
+			{
+				q: 'Can I use it in Bangla?',
+				a: 'You can type and speak your expenses in Bangla. The menus are in English.'
+			},
+			{
+				q: 'What happens if I lose my phone?',
+				a: 'Install the app on a new phone, tap Restore a Backup and enter your backup password. Without a backup, the records cannot be recovered.'
 			},
 			{
 				q: 'Is Pocket Hishab available on iPhone?',
@@ -447,7 +748,7 @@ export const postJsonLd = (p: AppPost) => {
 				inLanguage: 'en',
 				keywords: p.keywords.join(', '),
 				datePublished: POST_DATE,
-				dateModified: POST_DATE,
+				dateModified: p.updated ?? POST_DATE,
 				author: person,
 				publisher: person,
 				mainEntityOfPage: url,

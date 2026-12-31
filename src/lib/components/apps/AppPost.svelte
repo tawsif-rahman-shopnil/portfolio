@@ -13,16 +13,26 @@
 
 	let { post }: { post: AppPost } = $props();
 
-	const date = new Date(POST_DATE + 'T00:00:00Z').toLocaleDateString('en-US', {
+	const day = $derived(post.updated ?? POST_DATE);
+	const date = $derived(
+		new Date(day + 'T00:00:00Z').toLocaleDateString('en-US', {
 		year: 'numeric',
 		month: 'long',
 		day: 'numeric',
 		timeZone: 'UTC'
+		})
+	);
+	/** One chapter per group. Posts without groups get a single unnamed one. */
+	const chapters = $derived.by(() => {
+		const list: { name?: string; items: { id: string; title: string }[] }[] = [];
+		for (const s of post.sections) {
+			if (!list.length || list[list.length - 1].name !== s.group) list.push({ name: s.group, items: [] });
+			list[list.length - 1].items.push({ id: s.id, title: s.title });
+		}
+		list[list.length - 1].items.push({ id: 'faq', title: 'Frequently asked questions' });
+		return list;
 	});
-	const toc = $derived([
-		...post.sections.map((s) => ({ id: s.id, title: s.title })),
-		{ id: 'faq', title: 'Frequently asked questions' }
-	]);
+	const isGuide = $derived(chapters.length > 1);
 	const related = $derived(mainPosts.filter((p) => p.app !== post.app));
 </script>
 
@@ -37,6 +47,27 @@
 	appStoreId={post.appStoreId}
 	jsonLd={postJsonLd(post)}
 />
+
+{#snippet contents()}
+	{#each chapters as c (c.name ?? '')}
+		<div>
+			{#if c.name}
+				<p class="mb-2.5 text-sm font-medium">{c.name}</p>
+			{/if}
+			<ul class="border-border/60 space-y-2.5 border-l text-sm">
+				{#each c.items as item (item.id)}
+					<li>
+						<a
+							href="#{item.id}"
+							class="text-muted-foreground hover:text-foreground -ml-px block border-l border-transparent pl-4 leading-snug transition-colors hover:border-cyan-400"
+							>{item.title}</a
+						>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	{/each}
+{/snippet}
 
 <ScrollProgress class="bg-linear-to-r/oklch from-cyan-400 via-sky-500 to-blue-600" />
 <Navbar base="/" />
@@ -73,7 +104,7 @@
 					>
 				</span>
 				<span aria-hidden="true">·</span>
-				<time datetime={POST_DATE}>{date}</time>
+				<span>{post.updated ? 'Updated ' : ''}<time datetime={day}>{date}</time></span>
 				<span aria-hidden="true">·</span>
 				<span>{readingMinutes(post)} min read</span>
 			</div>
@@ -96,8 +127,31 @@
 
 		<div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16">
 			<div class="min-w-0 space-y-16">
-				{#each post.sections as s (s.id)}
+				{#if isGuide}
+					<details class="border-border/60 bg-card/50 group rounded-2xl border lg:hidden">
+						<summary
+							class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-medium [&::-webkit-details-marker]:hidden"
+						>
+							Contents
+							<ChevronRight
+								class="text-muted-foreground size-4 shrink-0 transition-transform group-open:rotate-90"
+								aria-hidden="true"
+							/>
+						</summary>
+						<nav aria-label="Contents" class="space-y-5 px-5 pb-5">
+							{@render contents()}
+						</nav>
+					</details>
+				{/if}
+				{#each post.sections as s, i (s.id)}
 					<section id={s.id} class="scroll-mt-28">
+						{#if s.group && s.group !== post.sections[i - 1]?.group}
+							<p
+								class="border-border/60 font-mono mb-8 border-b pb-3 text-xs tracking-wider text-[var(--app)] uppercase"
+							>
+								{s.group}
+							</p>
+						{/if}
 						<div class={s.shot ? 'grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-10' : ''}>
 							<div>
 								<h2 class="font-display text-2xl leading-snug font-bold text-balance">{s.title}</h2>
@@ -190,7 +244,7 @@
 			</div>
 
 			<aside class="hidden lg:block">
-				<div class="sticky top-28 space-y-8">
+				<div class="sticky top-28 max-h-[calc(100dvh-8rem)] space-y-8 overflow-y-auto overscroll-contain pr-2 [scrollbar-width:thin]">
 					<div>
 						<p class="font-mono text-xs tracking-wider text-cyan-300 uppercase">At a glance</p>
 						<dl class="mt-4 space-y-3 text-sm">
@@ -204,17 +258,7 @@
 					</div>
 					<nav aria-label="On this page">
 						<p class="font-mono text-xs tracking-wider text-cyan-300 uppercase">On this page</p>
-						<ul class="border-border/60 mt-4 space-y-2.5 border-l text-sm">
-							{#each toc as item (item.id)}
-								<li>
-									<a
-										href="#{item.id}"
-										class="text-muted-foreground hover:text-foreground hover:border-cyan-400 -ml-px block border-l border-transparent pl-4 leading-snug transition-colors"
-										>{item.title}</a
-									>
-								</li>
-							{/each}
-						</ul>
+						<div class="mt-4 space-y-5">{@render contents()}</div>
 					</nav>
 				</div>
 			</aside>

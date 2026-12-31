@@ -2,7 +2,7 @@
 	import { cn } from '$lib/utils';
 
 	// Raise this when an image changes, so browsers fetch the new one instead of a saved copy
-	const VERSION = 4;
+	const VERSION = 5;
 
 	interface Props {
 		name: string;

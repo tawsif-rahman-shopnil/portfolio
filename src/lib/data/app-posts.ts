@@ -52,7 +52,7 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 		ogImage: 'pocket-hishab',
 		seoTitle: 'Expense Tracker App in Taka (BDT) | Pocket Hishab',
 		seoDescription:
-			'Keep a daily hishab of income and expenses in taka. Add bKash, Nagad and bank SMS, set budgets and see where money goes. Free on Android and iPhone.',
+			'Keep a daily hishab of income and expenses in taka. Type a sentence or add bKash and bank SMS, set budgets and see where money goes. Free.',
 		heading: 'How to keep a daily hishab: track income and expenses in taka',
 		intro:
 			'A daily hishab only works if it takes seconds to update. Here is a simple routine for tracking income and expenses in taka, and how Pocket Hishab, the free expense tracker I built, handles the slow parts.',
@@ -71,17 +71,18 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 		appStore: PH_APP_STORE,
 		appStoreId: '6759366572',
 		facts: [
-			{ label: 'Price', value: 'Free' },
+			{ label: 'Price', value: 'Free, with an optional Pro plan' },
 			{ label: 'Works on', value: 'Android and iPhone (iOS 15+)' },
-			{ label: 'Currency', value: 'Bangladeshi taka (BDT)' },
-			{ label: 'App language', value: 'English' }
+			{ label: 'Account', value: 'Not needed (version 2.0.8 and later)' },
+			{ label: 'Currency', value: 'Bangladeshi taka (BDT)' }
 		],
 		sections: [
 			{
 				id: 'daily-routine',
 				title: 'Start with a two-minute routine',
 				paragraphs: [
-					'Most people stop tracking money because they try to rebuild a whole month from memory. Recording each expense when it happens is easier and more accurate.'
+					'Most people stop tracking money because they try to rebuild a whole month from memory. Recording each expense when it happens is easier and more accurate.',
+					'In Pocket Hishab you can type “lunch 180, rickshaw 60, groceries 850” and get three separate entries, each with a category. You check them before anything is saved.'
 				],
 				steps: [
 					'Enter your opening balance: cash in hand, bank and mobile wallet.',
@@ -90,9 +91,9 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 					'Check the total once a week and change one thing.'
 				],
 				shot: {
-					src: 'pocket-hishab-add',
-					alt: 'Adding an expense in Pocket Hishab with amount in taka, category and payment method',
-					caption: 'Amount, category and payment method on one screen.'
+					src: 'pocket-hishab-review',
+					alt: 'Pocket Hishab showing separate expense entries in taka read from one typed sentence',
+					caption: 'One sentence, separate entries, ready to check.'
 				}
 			},
 			{
@@ -102,7 +103,7 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 					'Mobile wallets and banks already text you about most transactions. On Android, and only with your permission, Pocket Hishab can turn those messages from bKash, Nagad, Rocket and many banks into income and expense entries. Anything unclear waits for you to review it.',
 					'On iPhone, apps cannot read your messages. You can paste a transaction SMS instead, or set up an Apple Shortcuts automation.'
 				],
-				note: 'The text of transaction messages is processed by Google Gemini to find the amount, type and date. If you prefer not to share it, leave SMS access off and add entries by hand.'
+				note: 'From version 2.0.8, transaction messages are read on your phone and are not sent to a server. Older versions used an online AI service for this, so update the app first. SMS access is optional: you can always add entries by hand.'
 			},
 			{
 				id: 'where-money-goes',
@@ -119,27 +120,33 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 			},
 			{
 				id: 'budget',
-				title: 'Set a budget and build a saving habit',
+				title: 'Set a budget, and keep savings and loans in view',
 				paragraphs: [
 					'A budget is a limit you pick before you spend. Start with one category, keep it realistic and adjust it next month.'
 				],
 				list: [
 					'Keep cash, bank and mobile wallets separate, so a transfer is not counted as spending.',
-					'Follow your saving score and earn badges as you improve.',
-					'Read AI insights that point out overspending and chances to save. They use summarized totals and are not financial advice.'
+					'Get an alert when you come close to a category limit, and another when you pass it.',
+					'Follow DPS, FDR and gold, and note who owes you and whom you owe, with due dates.'
 				],
 				shot: {
-					src: 'pocket-hishab-home',
-					alt: 'Pocket Hishab home screen with balance, income and expenses in taka',
-					caption: 'Balance, income and expenses at a glance.'
+					src: 'pocket-hishab-budgets',
+					alt: 'Monthly budgets by category in the Pocket Hishab app',
+					caption: 'Monthly budgets by category.'
 				}
 			},
 			{
 				id: 'privacy',
 				title: 'Keep your records private',
 				paragraphs: [
-					'You can lock the app with a PIN, fingerprint or face unlock. Data is encrypted while it is sent, and you can ask for it to be deleted at any time.'
-				]
+					'From version 2.0.8, your records are kept in an encrypted database on your phone. The app works offline, and new users do not need an account. You can lock it with a PIN, fingerprint or face unlock.',
+					'Because the records live on your phone, make a backup. You can save one, locked with your own password, to a file or your own Google Drive, and export to Excel or CSV.'
+				],
+				shot: {
+					src: 'pocket-hishab-home',
+					alt: 'Pocket Hishab home screen with balance, income and expenses in taka',
+					caption: 'Balance, income and expenses at a glance.'
+				}
 			}
 		],
 		faq: [
@@ -157,11 +164,11 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 			},
 			{
 				q: 'Is Pocket Hishab available on iPhone?',
-				a: 'Yes. It is free on the App Store and on Google Play.'
+				a: 'Yes. It is free on the App Store and on Google Play. New features can reach one store before the other.'
 			},
 			{
 				q: 'Does it give financial advice?',
-				a: 'No. The insights are for awareness and motivation only.'
+				a: 'No. It helps you keep records and see patterns.'
 			}
 		]
 	},
@@ -174,25 +181,27 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 		ogImage: 'habitup',
 		seoTitle: 'Habit Tracker, Routine Planner & Focus Timer | HabitUp',
 		seoDescription:
-			'Missed a habit? Make the next step smaller. A practical guide to habits on hard days, with HabitUp, a free Android habit tracker and focus timer.',
+			'Missed a habit? Make the next step smaller. A practical guide to habits on hard days, with HabitUp, a free habit tracker and focus timer.',
 		heading: 'How to keep a habit going when the day falls apart',
 		intro:
-			'Habit plans usually fail on busy days, not good ones. Here is a practical way to plan for both, and how HabitUp, the Android habit tracker I built, helps you take a smaller step instead of giving up.',
+			'Habit plans usually fail on busy days, not good ones. Here is a practical way to plan for both, and how HabitUp, the habit tracker I built, helps you take a smaller step instead of giving up.',
 		keywords: [
 			'habit tracker app',
 			'daily routine planner',
 			'focus timer app',
-			'habit tracker for Android',
+			'habit tracker for Android and iPhone',
 			'how to get back on track with habits',
 			'accountability partner app'
 		],
 		category: 'Habits and focus',
 		schemaCategory: 'HealthApplication',
-		os: 'Android',
+		os: 'Android, iOS',
 		playStore: play('com.mtrs.habit_ai', 'habitup'),
+		appStore: 'https://apps.apple.com/app/id6852385347',
+		appStoreId: '6852385347',
 		facts: [
 			{ label: 'Price', value: 'Free, contains ads' },
-			{ label: 'Works on', value: 'Android' },
+			{ label: 'Works on', value: 'Android and iPhone (iOS 15+)' },
 			{ label: 'Account', value: 'Required' },
 			{ label: 'App language', value: 'English' }
 		],
@@ -226,7 +235,12 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 					'Try a 30-second micro step.',
 					'Move the activity to a better time.',
 					'Take a planned rest day.'
-				]
+				],
+				shot: {
+					src: 'habitup-rescue',
+					alt: 'Rescue Ladder in the HabitUp app offering smaller steps for a missed habit',
+					caption: 'Smaller choices for a hard day.'
+				}
 			},
 			{
 				id: 'focus-timer',
@@ -258,8 +272,14 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 				title: 'Get reminders, and a little support',
 				paragraphs: [
 					'Set alarms with your own ringtone or music, snooze for 15 minutes when needed and use quiet hours for rest. Alarm delivery depends on your phone’s settings and permissions.',
-					'If you work better with someone, connect with an accountability mate using a short invitation code and choose which updates to share.'
-				]
+					'If you work better with someone, connect with an accountability mate using a short invitation code and choose which updates to share.',
+					'From version 2.0.2, each mate has a chat where you can cheer each other on or focus together. An optional AI Mate can also suggest a small next step. It runs on supported phones after a one-time download, so that chat is not sent to an AI service.'
+				],
+				shot: {
+					src: 'habitup-mate',
+					alt: 'Chat with an accountability mate in the HabitUp habit tracker',
+					caption: 'A chat with an accountability mate.'
+				}
 			}
 		],
 		faq: [
@@ -277,9 +297,9 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 			},
 			{
 				q: 'Is HabitUp free?',
-				a: 'Yes. It is free on Google Play and contains ads. An account is required.'
+				a: 'Yes. It is free and contains ads. An account is required.'
 			},
-			{ q: 'Is HabitUp available on iPhone?', a: 'Not at the moment. HabitUp is on Android.' }
+			{ q: 'Is HabitUp available on iPhone?', a: 'Yes. HabitUp is made for iPhone and Android. Use the App Store or Google Play button on this page.' }
 		]
 	},
 
@@ -291,27 +311,29 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 		ogImage: 'decode',
 		seoTitle: 'What Does This Text Mean? Offline AI App | Decode',
 		seoDescription:
-			'Not sure what a text means? Separate facts from guesses, check your tone before sending, and analyze chat screenshots with offline AI on Android.',
+			'Not sure what a text means? Separate facts from guesses, check your tone before sending, and analyze chat screenshots with offline AI on your phone.',
 		heading: 'What does this text mean? How to read a message without guessing',
 		intro:
-			'A short reply can mean ten things. Here is a simple method for reading a confusing message, and how Decode, the Android app I built, helps you apply it with AI that runs on your phone.',
+			'A short reply can mean ten things. Here is a simple method for reading a confusing message, and how Decode, the app I built, helps you apply it with AI that runs on your phone.',
 		keywords: [
 			'what does this text mean',
 			'text message analyzer',
 			'tone checker app',
 			'chat screenshot analyzer',
 			'how to stop overthinking texts',
-			'offline AI app Android'
+			'offline AI app'
 		],
 		category: 'Communication',
 		schemaCategory: 'UtilitiesApplication',
-		os: 'Android',
+		os: 'Android, iOS',
 		playStore: play('com.mtrs.decode', 'decode'),
+		appStore: 'https://apps.apple.com/app/id6852392381',
+		appStoreId: '6852392381',
 		facts: [
 			{ label: 'Price', value: 'Free, with in-app purchases' },
-			{ label: 'Works on', value: 'Android' },
+			{ label: 'Works on', value: 'Android and iPhone' },
 			{ label: 'Account', value: 'Not needed for core tools' },
-			{ label: 'AI model', value: 'Runs on the phone, about 3.35 GB' }
+			{ label: 'AI model', value: 'Runs on the phone, about 4.3 GB' }
 		],
 		sections: [
 			{
@@ -357,13 +379,13 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 				id: 'offline-ai',
 				title: 'Why the AI runs on your phone',
 				paragraphs: [
-					'Private messages should not need to go to an AI server. Decode’s analysis runs offline on supported devices, using a model of about 3.35 GB that you download once in Settings.',
+					'Private messages should not need to go to an AI server. Decode’s analysis runs offline on supported devices, using a model of about 4.3 GB that you download once.',
 					'Results you save are kept in encrypted history on your device. You can export or delete that history.'
 				],
 				shot: {
-					src: 'decode-situation',
-					alt: 'Describing a situation in Decode for offline AI analysis',
-					caption: 'Describe what happened in your own words.'
+					src: 'decode-result',
+					alt: 'Decode result separating what was said from possible explanations',
+					caption: 'A fictional example: what was said, then possible explanations.'
 				}
 			},
 			{
@@ -381,14 +403,14 @@ export const posts: Record<'pocket-hishab' | 'habitup' | 'decode', AppPost> = {
 			},
 			{
 				q: 'Does Decode work offline?',
-				a: 'Yes. AI analysis runs offline on supported devices after a one-time model download of about 3.35 GB.'
+				a: 'Yes. AI analysis runs offline on supported devices after a one-time model download of about 4.3 GB.'
 			},
 			{
 				q: 'Can I use Decode without the download?',
 				a: 'Yes. The guided Reality Check works without the model.'
 			},
 			{ q: 'Do I need an account?', a: 'No. The core tools work without an account.' },
-			{ q: 'Is Decode available on iPhone?', a: 'Not at the moment. Decode is on Android.' }
+			{ q: 'Is Decode available on iPhone?', a: 'Yes. Decode is made for iPhone and Android. Use the App Store or Google Play button on this page.' }
 		]
 	}
 };

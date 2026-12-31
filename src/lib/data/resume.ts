@@ -12,7 +12,7 @@ export const profile = {
 	email: 'tawsif.rahman.shopnil@gmail.com',
 	website: 'https://tawsifrahmanshopnil.com',
 	summary:
-		'Full-stack developer and forward deployed engineer with 3+ years of professional experience shipping mobile, web, and backend systems with Flutter, React, Laravel, and Node.js for restaurants, healthcare, securities, and field sales. I have also designed, built, and published three apps on my own, with LLM features that range from cloud APIs to a model running on the device.',
+		'Full-stack developer and forward deployed engineer with 3+ years of professional experience shipping mobile, web, and backend systems with Flutter, React, Laravel, and Node.js for restaurants, healthcare, securities, and field sales. I have also designed, built, and published three apps on my own, each with optional AI that runs on the phone instead of in the cloud.',
 	resumeUrl: '/TRSCV.pdf',
 	socials: {
 		github: 'https://github.com/tawsif-rahman-shopnil',
@@ -51,7 +51,7 @@ export const experience: ExperienceItem[] = [
 			'Collaborated on the KIOSK self-ordering Flutter app (live at every Station by Chef’s Table outlet, with automatic KOT printing on Sunmi V2s Plus), the customer Flutter app, and the Laravel REST backend.',
 			'Delivered Amar Mahallah — a hyperlocal marketplace connecting neighborhood vendors with local customers via proximity matching, and built its web admin panel.',
 			'Built My Gazi for Gazi Group: Territory Sales Officer tracking, secondary sales reporting, payroll, leave, and attendance modules. Worked on the Petronas Sales Force app for United Lube Oil Ltd., with the same field-sales workflow.',
-			'Worked on ZAB Prottoy and ZAB BOT, view-only investor apps for First Capital Securities and 10 other securities firms.',
+			'Solely developed the ZAB Prottoy and ZAB BOT apps, view-only investor apps for First Capital Securities and 10 other securities firms.',
 			'Built the Enterprise Bill Tracking System (Laravel + React) from scratch — procurement management tracking POs, GRNs, and SRNs — and the Unimart Customer Portal for invoice-linked customer registration.',
 			'Fully developed eJOTNO end-to-end — a healthcare platform connecting users with verified doctors and caregivers.',
 			'Improved backend query performance via MySQL indexing; supported CI/CD pipelines and AWS RDS configuration.'
@@ -111,8 +111,8 @@ export const independentApps: Project[] = [
 		accent: '#22c55e',
 		tagline: 'Personal finance for Bangladesh',
 		description:
-			'Turns bKash, Nagad, Rocket, and bank SMS into structured transactions with Gemini, backed by a rule-based parser. Includes wallets, budgets, AI spending insights, and a biometric app lock.',
-		tech: ['Flutter', 'Supabase', 'Gemini AI'],
+			'Turns a typed sentence, or bKash, Nagad, Rocket, and bank SMS, into entries you review before saving. Records stay in an encrypted database on the phone, with budgets, savings, loans, and optional on-device AI.',
+		tech: ['Flutter', 'Gemma 4', 'SQLCipher', 'Supabase'],
 		appStore: 'https://apps.apple.com/us/app/pocket-hishab/id6759366572',
 		playStore: 'https://play.google.com/store/apps/details?id=com.mtrs.pocket_hishab',
 		page: '/apps/pocket-hishab/',
@@ -125,12 +125,13 @@ export const independentApps: Project[] = [
 		accent: '#a3c63a',
 		tagline: 'Small habits. A fuller life.',
 		description:
-			'Flexible habit planning with focus timers, alarms, and a Rescue Ladder for smaller steps or planned rest days. Tracks consistency over 7, 30, and 90 days, with an optional AI Mate.',
-		tech: ['Flutter', 'Supabase', 'LLM'],
+			'Flexible habit planning with focus timers, alarms, and a Rescue Ladder for smaller steps or planned rest days. Chat with accountability mates, or with an optional AI Mate that runs on the phone.',
+		tech: ['Flutter', 'Gemma 4', 'SQLite', 'Supabase'],
+		appStore: 'https://apps.apple.com/app/id6852385347',
 		playStore: 'https://play.google.com/store/apps/details?id=com.mtrs.habit_ai',
 		page: '/apps/habitup/',
 		featured: true,
-		badge: 'Live on Google Play'
+		badge: 'Google Play & App Store'
 	},
 	{
 		name: 'Decode',
@@ -140,10 +141,11 @@ export const independentApps: Project[] = [
 		description:
 			'Analyzes messages, chat screenshots, and everyday situations with Gemma 4 running on the phone, so no cloud AI is needed. Separates facts from assumptions and encrypts saved history.',
 		tech: ['Flutter', 'Gemma 4', 'llama.cpp'],
+		appStore: 'https://apps.apple.com/app/id6852392381',
 		playStore: 'https://play.google.com/store/apps/details?id=com.mtrs.decode',
 		page: '/apps/decode/',
 		featured: true,
-		badge: 'Live on Google Play'
+		badge: 'Google Play & App Store'
 	}
 ];
 
@@ -232,7 +234,7 @@ export const projects: Project[] = [
 		accent: '#2f9e78',
 		tagline: 'Investor App — First Capital Securities Ltd.',
 		description:
-			'View-only investor app with portfolio and ledger reports, daily share prices, and candlestick price charts.',
+			'Solely developed. View-only investor app with portfolio and ledger reports, daily share prices, and candlestick price charts.',
 		tech: ['Flutter', 'REST API'],
 		playStore: 'https://play.google.com/store/apps/details?id=com.osl.bot'
 	},
@@ -242,7 +244,7 @@ export const projects: Project[] = [
 		accent: '#e8793a',
 		tagline: 'Investor App for Securities Firms',
 		description:
-			'The same investor platform for other brokerages, used by 10 securities firms: portfolio, ledger, client charts, and market prices in one view-only app.',
+			'Solely developed. The same investor platform for other brokerages, used by 10 securities firms: portfolio, ledger, client charts, and market prices in one view-only app.',
 		tech: ['Flutter', 'REST API'],
 		playStore: 'https://play.google.com/store/apps/details?id=com.osl.oslzabbot'
 	},
@@ -279,7 +281,7 @@ export const projects: Project[] = [
 export const skillCategories = [
 	{
 		title: 'AI & LLMs',
-		skills: ['Gemini API', 'OpenAI API', 'Groq', 'On-device Gemma (llama.cpp)', 'Structured extraction', 'Claude Code']
+		skills: ['Gemini API', 'OpenAI API', 'Groq', 'On-device Gemma (llama.cpp, LiteRT-LM)', 'Structured extraction', 'Claude Code']
 	},
 	{
 		title: 'Frontend',
@@ -295,7 +297,7 @@ export const skillCategories = [
 	},
 	{
 		title: 'Databases',
-		skills: ['MySQL', 'SQL Server', 'PostgreSQL (Supabase)', 'Prisma', 'SQLite', 'Query optimization', 'Indexing']
+		skills: ['MySQL', 'SQL Server', 'PostgreSQL (Supabase)', 'Prisma', 'SQLite / SQLCipher', 'Query optimization', 'Indexing']
 	},
 	{
 		title: 'Auth & Security',
